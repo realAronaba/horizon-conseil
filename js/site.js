@@ -2,6 +2,9 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cfg = window.HORIZON || {};
 
+/* Pied de page : une mention n’apparaît qu’une fois renseignée */
+for (const e of $$('[data-si]')) e.hidden = !cfg[e.dataset.si];
+
 /* Coordonnées et mentions, depuis js/config.js */
 for (const e of $$('[data-c]')) {
   const k = e.dataset.c, v = cfg[k];
@@ -14,10 +17,17 @@ for (const e of $$('[data-c]')) {
   }
 }
 
-/* Filtre des besoins */
+/* Filtre des besoins : six situations d’abord, les autres à la demande */
+const tout = $('#tout'), lignes = $$('#besoins [data-p]');
+if (tout) {
+  tout.hidden = false;
+  lignes.slice(6).forEach(l => { l.hidden = true; });
+  tout.addEventListener('click', () => { tout.hidden = true; lignes.forEach(l => { l.hidden = false; }); $('a', lignes[6]).focus(); });
+}
 for (const b of $$('.filtres button')) b.addEventListener('click', () => {
   $$('.filtres button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $$('#besoins [data-p]').forEach(l => { l.hidden = !!b.dataset.f && l.dataset.p !== b.dataset.f; });
+  tout.hidden = true;
+  lignes.forEach(l => { l.hidden = !!b.dataset.f && l.dataset.p !== b.dataset.f; });
 });
 
 /* Formations : ouvrir le thème demandé, sinon le premier */
