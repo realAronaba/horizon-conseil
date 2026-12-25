@@ -144,7 +144,7 @@ for (const q of poles) page(q.id, `${q.nom} | Horizon Conseil`, q.intro, `
   <div class="trois">${q.offres.map(([k, h, t, a]) => `<article class="fiche">${icone(k)}<h3>${h}</h3><p>${t}</p><ul>${li(a)}</ul></article>`).join('')}</div>
   ${q.n === 3 ? '<p class="suite"><a class="lien" href="formations.html">Voir tous les thèmes de formation</a></p>' : ''}</section>
 <section class="voile c${q.n}"><div class="wrap bloc"><p class="tag">${q.suite[0]}</p><h2 class="moyen">${q.suite[1]}</h2>
-  <div class="trois">${q.suite[2].map(([a, h, t]) => `<article class="fiche simple"><small>${a}</small><h3>${h}</h3><p>${t}</p></article>`).join('')}</div></div></section>
+  <div class="trois${q.suite[2].length === 4 ? ' quatre' : ''}">${q.suite[2].map(([a, h, t]) => `<article class="fiche simple"><small>${a}</small><h3>${h}</h3><p>${t}</p></article>`).join('')}</div></div></section>
 <section class="wrap bloc c${q.n}"><h2 class="moyen">Quelle est votre situation ?</h2>
   <p class="chapo">Choisissez la plus proche de la vôtre : elle sera reprise dans votre message.</p>
   <ul class="cas">${cas(besoins.filter(b => b[1] === q.n), 1)}</ul></section>`, { pole: q.court, appel: q.appel });
