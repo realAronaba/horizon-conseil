@@ -74,7 +74,7 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
 </html>
 `;
 const cas = (l, seul) => l.map(([id, n, t]) => `<li class="c${n}" data-p="${n}"><a href="contact.html#${id}"><span>${seul ? '' : `<small>${poles[n - 1].nom}</small>`}<b>${t}</b></span><i></i></a></li>`).join('\n');
-const marches = `<ol class="etapes">${etapes.map(([h, c], i) => `<li><small>Étape ${i + 1}</small><h3>${h}</h3><p>${c}</p></li>`).join('')}</ol>`;
+const marches = `<ol class="etapes quatre">${etapes.map(([h, a, c]) => `<li><h3>${h}</h3><b>${a}</b><p>${c}</p></li>`).join('')}</ol>`;
 const tete = (h, i, fil = h, sy = '') => `<section class="tete"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>${fil}</span></p><h1>${h}.</h1><p>${i}</p></div>${sy}</div></section>`;
 const formulaire = (h = 'h2') => `<section id="contact"><div class="wrap">
   <div><${h}>Parlons de votre projet</${h}><p>Décrivez votre besoin en quelques lignes. Nous reviendrons vers vous pour en discuter.</p>
@@ -127,7 +127,7 @@ page('index', 'Horizon Conseil', 'Horizon Conseil accompagne les organisations :
 </div></section>
 <section id="approche" class="wrap bloc">
   <h2>Notre approche</h2>
-  <p class="chapo">Stratégie, transformation, compétences : chaque étape prépare la suivante, jusqu’à ce que vos équipes avancent seules.</p>
+  <p class="chapo">Quatre verbes, un cap : le vôtre.</p>
   ${marches}<p class="suite"><a class="lien" href="approche.html">Voir notre approche en détail</a></p>
 </section>
 <section id="formations" class="wrap bloc colle c3">
@@ -144,14 +144,14 @@ for (const q of poles) page(q.id, `${q.nom} | Horizon Conseil`, q.intro, `
   <div class="trois">${q.offres.map(([k, h, t, a]) => `<article class="fiche">${icone(k)}<h3>${h}</h3><p>${t}</p><ul>${li(a)}</ul></article>`).join('')}</div>
   ${q.n === 3 ? '<p class="suite"><a class="lien" href="formations.html">Voir tous les thèmes de formation</a></p>' : ''}</section>
 <section class="voile c${q.n}"><div class="wrap bloc"><p class="tag">${q.suite[0]}</p><h2 class="moyen">${q.suite[1]}</h2>
-  <div class="trois${q.suite[2].length === 4 ? ' quatre' : ''}">${q.suite[2].map(([a, h, t]) => `<article class="fiche simple"><small>${a}</small><h3>${h}</h3><p>${t}</p></article>`).join('')}</div></div></section>
+  <div class="trois">${q.suite[2].map(([a, h, t]) => `<article class="fiche simple"><small>${a}</small><h3>${h}</h3><p>${t}</p></article>`).join('')}</div></div></section>
 <section class="wrap bloc c${q.n}"><h2 class="moyen">Quelle est votre situation ?</h2>
   <p class="chapo">Choisissez la plus proche de la vôtre : elle sera reprise dans votre message.</p>
   <ul class="cas">${cas(besoins.filter(b => b[1] === q.n), 1)}</ul></section>`, { pole: q.court, appel: q.appel });
 
-page('approche', 'Notre approche | Horizon Conseil', 'Cadrer, transformer, transmettre : la façon dont Horizon Conseil conduit ses missions.', `
-${tete('Cadrer, transformer, transmettre', 'Une mission réussie laisse des résultats, et des équipes capables de les prolonger.', 'Notre approche', symbole())}
-<section class="wrap bloc"><ol class="detail">${etapes.map(([h, , t, a], i) => `<li><div><small>Étape ${i + 1}</small><h2>${h}</h2></div><p>${t}</p><div><h3>Ce que comprend l’étape</h3><ul>${li(a)}</ul></div></li>`).join('')}</ol></section>`, { appel: ['Par où commencer ?', 'Décrivez-nous votre situation : le cadrage part de là.'] });
+page('approche', 'Notre approche | Horizon Conseil', 'Fédérer, accompagner, livrer, transformer : la façon dont Horizon Conseil conduit ses missions.', `
+${tete('Fédérer, accompagner, livrer, transformer', 'Quatre verbes, un cap : le vôtre. Une mission réussie laisse des résultats, et des équipes capables de les prolonger.', 'Notre approche', symbole())}
+<section class="wrap bloc"><ol class="detail">${etapes.map(([h, s, , t, a]) => `<li><div><h2>${h}</h2><b>${s}</b></div><p>${t}</p><div><h3>Concrètement</h3><ul>${li(a)}</ul></div></li>`).join('')}</ol></section>`, { appel: ['Par où commencer ?', 'Décrivez-nous votre situation : le cadrage part de là.'] });
 
 page('formations', 'Formations | Horizon Conseil', 'Management de projet, Agile, Lean Six Sigma, Microsoft 365, IA et programmes sur mesure pour vos équipes et vos dirigeants.', `
 ${tete('Se former sur des situations réelles', 'Six thèmes, à combiner selon vos équipes. Le contenu et le rythme se fixent avec vous.', 'Formations', symbole(3))}
