@@ -1,0 +1,53 @@
+/* Contenu des pages. Modifier ici, puis lancer : node construire.cjs */
+const instances = l => [['Direction', 'CODIR', 'Fixe le cap stratégique, valide les budgets et arbitre les priorités.'], ['Suivi opérationnel', 'COPIL', 'Suit les délais, les budgets et les risques avec les directions métiers.'], ['Coordination', 'PMO', l]];
+const poles = [
+ { n:1, id:'consulting', nom:'Horizon Consulting', court:'Consulting', tag:'Transformation numérique &amp; IA',
+  titre:'Transformer votre système d’information en levier stratégique.',
+  intro:'Horizon Consulting accompagne les directions générales et les DSI, du schéma directeur à l’intégration concrète de l’IA et à l’automatisation des processus.',
+  action:'Planifier un cadrage Consulting', lien:'Explorer le pôle Consulting',
+  resume:['Stratégie et schéma directeur des systèmes d’information','Modernisation des infrastructures (Cloud, hybridation) et des processus métiers','Intégration de l’IA, automatisation et conduite du changement'],
+  domaines:'Trois chantiers pour moderniser durablement votre organisation',
+  offres:[['compas','Schéma directeur des SI','Audit de l’existant, urbanisation applicative, trajectoire budgétaire pluriannuelle et feuille de route alignée sur le CODIR.',['Cartographie des applications et des flux','Scénarios d’évolution','Priorisation des investissements']],
+   ['nuage','Modernisation Cloud et processus','Migration maîtrisée, architectures hybrides, sécurité et refonte des processus métiers pour fluidifier la collaboration.',['Cadrage Cloud et hybridation','Plan de migration par étapes','Simplification des processus']],
+   ['ia','Intégration de l’IA et automatisation','Identification des cas d’usage utiles, automatisation des tâches répétitives et accompagnement au changement des équipes.',['Qualification des cas d’usage de l’IA','Prototypes et déploiement sécurisé','Conduite du changement']]],
+  suite:['Gouvernance et passage à l’action','Trois instances pour piloter votre schéma directeur',instances('Anime les chantiers, consolide l’avancement et prépare le relais avec Horizon Project.')],
+  appel:['Un projet de transformation numérique ou d’IA ?','Échangez avec nous pour cadrer vos priorités.'] },
+ { n:2, id:'project', nom:'Horizon Project', court:'Project', tag:'Pilotage stratégique &amp; PMO',
+  titre:'Tenir vos projets stratégiques jusqu’au bout.',
+  intro:'Horizon Project dirige vos projets et programmes complexes, et installe la gouvernance qui permet de décider à temps.',
+  action:'Planifier un cadrage Project', lien:'Découvrir Project',
+  resume:['Direction de projet et de programme complexe de bout en bout','Mise en place et animation de la gouvernance (PMO, COPIL, CODIR)','Maîtrise des délais, budgets, risques et gestion des parties prenantes'],
+  domaines:'Trois leviers pour garder la maîtrise de vos projets',
+  offres:[['drapeau','Direction de projet et de programme','Conduite de bout en bout, du cadrage à la clôture, avec des responsabilités claires à chaque étape.',['Cadrage des objectifs et du périmètre','Coordination des équipes et des fournisseurs','Recette, mise en service et clôture']],
+   ['reseau','Gouvernance et PMO','Création ou renforcement des instances qui suivent le portefeuille de projets et préparent les décisions.',['Rôles et rythme des instances','Animation des COPIL et des CODIR','Méthodes et modèles communs']],
+   ['jauge','Délais, budgets et risques','Suivi régulier qui fait apparaître les écarts tôt et garde chaque partie prenante informée.',['Tableau de bord d’avancement','Registre des risques et plans d’action','Communication aux parties prenantes']]],
+  suite:['Gouvernance','Trois instances, chacune avec un rôle précis',instances('Anime les chantiers, consolide l’avancement et outille les chefs de projet.')],
+  appel:['Un projet à lancer ou à remettre sur les rails ?','Échangez avec nous pour faire le point sur la situation.'] },
+ { n:3, id:'academy', nom:'Horizon Academy', court:'Academy', tag:'Formation &amp; montée en compétences',
+  titre:'Des équipes qui savent faire, et continuer seules.',
+  intro:'Horizon Academy forme vos équipes métiers, vos chefs de projet et vos dirigeants, à partir de leurs situations de travail.',
+  action:'Construire un parcours', lien:'Découvrir Academy',
+  resume:['Management de projet, Agile et amélioration continue (Lean Six Sigma, qualité)','Acculturation digitale, Microsoft 365 et adoption de l’IA','Programmes sur mesure pour les équipes métiers et les dirigeants'],
+  domaines:'Trois axes pour faire grandir les compétences',
+  offres:[['marches','Méthodes de projet et amélioration continue','Une même façon de conduire les projets et d’améliorer les processus dans toute l’organisation.',['Management de projet','Méthodes Agiles','Lean Six Sigma et qualité']],
+   ['ecran','Culture digitale, Microsoft 365 et IA','Les repères et les réflexes pour bien travailler avec les outils d’aujourd’hui.',['Acculturation digitale','Usages collaboratifs de Microsoft 365','Adoption de l’IA et bonnes pratiques']],
+   ['pieces','Programmes sur mesure et transfert','Un parcours adapté à vos métiers, puis un transfert des compétences en interne.',['Analyse des besoins','Parcours par profil','Accompagnement des relais internes']]],
+  suite:['À qui s’adressent les parcours','Trois publics, trois façons d’apprendre',[['Au quotidien','Équipes métiers','Prendre en main les outils et améliorer leurs façons de travailler.'],['En projet','Chefs de projet','Partager une méthode, des modèles et des repères communs.'],['En décision','Dirigeants','Comprendre ce que le numérique et l’IA changent pour l’organisation.']]],
+  appel:['Une équipe à faire monter en compétences ?','Dites-nous qui former et sur quoi : nous construirons le parcours avec vous.'] }];
+const besoins = [
+ ['si-sans-plan',1,'Notre système d’information a grandi sans plan d’ensemble'],['programme-retard',2,'Un programme stratégique prend du retard'],['m365',3,'Nos équipes utilisent mal Microsoft 365'],
+ ['cloud',1,'Nous voulons moderniser nos infrastructures ou passer au Cloud'],['comites',2,'Nos comités de pilotage n’aident plus à décider'],['methode',3,'Nos chefs de projet ont besoin d’une méthode commune'],
+ ['automatiser',1,'Trop de tâches répétitives pourraient être automatisées'],['pmo',2,'Nous devons créer ou renforcer un PMO'],['dirigeants-ia',3,'Nos dirigeants veulent comprendre ce que l’IA change'],
+ ['outils-isoles',1,'Nos outils ne communiquent pas entre eux'],['budgets-risques',2,'Nous suivons mal nos budgets et nos risques'],['qualite',3,'Nous voulons structurer notre démarche qualité']];
+const themes = [
+ ['formation-projet','Management de projet','Conduire un projet, du cadrage à la clôture','Chefs de projet, responsables métiers','Cadrage, planification, suivi des délais et du budget, gestion des risques, animation d’équipe, clôture.'],
+ ['formation-agile','Méthodes Agiles','Organiser le travail par étapes courtes et ajuster en continu','Équipes projet, produit et métiers','Principes Agiles, rôles et rituels, priorisation, suivi visuel du travail, amélioration après chaque étape.'],
+ ['formation-lean','Lean Six Sigma et qualité','Améliorer les processus et réduire les défauts','Responsables de processus, équipes qualité et opérations','Description du processus, mesure, recherche des causes, plan d’amélioration, maintien des résultats.'],
+ ['formation-m365','Microsoft 365','Mieux collaborer avec les outils du quotidien','Tous les collaborateurs','Réunions et échanges, partage de documents, travail à plusieurs, organisation des équipes et des fichiers.'],
+ ['formation-ia','Acculturation digitale et IA','Comprendre les usages et adopter les bons réflexes','Équipes métiers et dirigeants','Repères essentiels, cas d’usage par métier, rédaction de consignes, vérification des réponses, confidentialité.'],
+ ['formation-mesure','Programme sur mesure','Un parcours construit pour vos équipes métiers ou vos dirigeants','Groupes constitués par votre organisation','Contenu, rythme et exercices définis avec vous à partir de vos objectifs et de vos situations réelles.']];
+const etapes = [
+ ['Cadrer','Comprendre vos enjeux, fixer les priorités et tracer une feuille de route réaliste.','Nous partons de vos objectifs et du terrain. Nous écoutons la direction, les métiers et les équipes techniques, puis nous mettons les options à plat pour que vous puissiez choisir.',['Entretiens et analyse de l’existant','Objectifs, périmètre et indicateurs de suivi','Feuille de route validée avec vous']],
+ ['Transformer','Conduire les projets, animer la gouvernance et suivre délais, budgets et risques.','Les décisions deviennent des chantiers, avec des responsables, des échéances et des points réguliers. Les écarts sont signalés dès qu’ils apparaissent.',['Pilotage des chantiers et des fournisseurs','COPIL et CODIR préparés pour décider','Accompagnement des équipes concernées']],
+ ['Transmettre','Former les équipes et les dirigeants, puis leur transférer les méthodes et les outils.','La mission se termine quand vos équipes savent poursuivre. La formation se prépare donc dès le début et s’appuie sur le projet réel.',['Parcours de formation par profil','Documents et modèles remis à vos équipes','Relais internes accompagnés']]];
+module.exports = { poles, besoins, themes, etapes };

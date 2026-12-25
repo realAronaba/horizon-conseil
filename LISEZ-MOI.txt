@@ -1,0 +1,7 @@
+Site Horizon Conseil
+
+Voir le site : double-cliquer sur index.html. Aucune installation ni connexion Internet n'est nécessaire.
+Coordonnées et mentions de CGS : js/config.js. Elles s'affichent sur toutes les pages.
+Textes : sources/contenu.cjs et sources/construire.cjs, puis « node construire.cjs » dans le dossier sources (Node.js requis).
+Mise en ligne : déposer le contenu du dossier, sauf « sources » et ce fichier, à la racine de l'hébergement.
+Formulaire : il ouvre la messagerie du visiteur avec le message rempli ; c'est le visiteur qui l'envoie.
