@@ -2,9 +2,6 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cfg = window.HORIZON || {};
 
-/* Pied de page : une mention n’apparaît qu’une fois renseignée */
-for (const e of $$('[data-si]')) e.hidden = !cfg[e.dataset.si];
-
 /* Coordonnées et mentions, depuis js/config.js */
 for (const e of $$('[data-c]')) {
   const k = e.dataset.c, v = cfg[k];

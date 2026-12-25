@@ -65,7 +65,7 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
       ${poles.map(q => `<a href="${q.id}.html" class="c${q.n}"><b>${q.nom}</b>${q.tag}</a>`).join('\n      ')}
     </div>
     <div class="legal"><strong>Horizon Conseil by CGS</strong>
-      <p>CGS, SUARL<span data-si="capital" hidden> au capital de <span data-c="capital"></span> FCFA</span><span data-si="adresse" hidden> · Siège : <span data-c="adresse"></span></span><span data-si="rccm" hidden> · RCCM <span data-c="rccm"></span></span> · <a href="mentions-legales.html">Mentions légales</a></p></div>
+      <p><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>
 <script src="js/config.js"></script>
