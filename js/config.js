@@ -1,7 +1,7 @@
 /* Informations à compléter avant la mise en ligne.
    Laisser '' tant que l’information manque : le site affiche alors un champ entre crochets. */
 window.HORIZON = {
-  email: 'horizon.conseil@outlook.com',
+  email: 'horizon.sn@outlook.com',
   telephone: '+221 71 031 33 88',
   adresse: '',      // siège de CGS
   capital: '',      // montant, sans « FCFA »
