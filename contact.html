@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Contact | Horizon Conseil</title>
-<meta name="claude:search" content="Contactez Horizon Conseil pour parler de votre projet de transformation, de pilotage ou de formation. Page du site vitrine d’un cabinet de conseil, aux couleurs cobalt, vermillon et lagon.">
+<title>Contact | Horizon</title>
+<meta name="claude:search" content="Contactez Horizon pour parler de votre projet de transformation, de pilotage ou de formation. Page du site vitrine d’un cabinet de conseil, aux couleurs cobalt, vermillon et lagon.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Contactez Horizon Conseil pour parler de votre projet de transformation, de pilotage ou de formation.">
+<meta name="description" content="Contactez Horizon pour parler de votre projet de transformation, de pilotage ou de formation.">
 <meta name="theme-color" content="#15172B">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Contact | Horizon Conseil"><meta property="og:description" content="Contactez Horizon Conseil pour parler de votre projet de transformation, de pilotage ou de formation.">
+<meta property="og:title" content="Contact | Horizon"><meta property="og:description" content="Contactez Horizon pour parler de votre projet de transformation, de pilotage ou de formation.">
 <link rel="icon" href="img/icone-32px.png" sizes="32x32"><link rel="apple-touch-icon" href="img/icone-180px.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -17,12 +17,12 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header id="haut">
   <div class="bar">
-    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Conseil, accueil" width="150" height="50"></a>
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon, accueil" width="176" height="34"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
       <div class="drop">
         <button id="exp" type="button" aria-expanded="false" aria-controls="sous">Nos expertises <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-        <div id="sous"><a href="consulting.html" class="c1"><b>Horizon Consulting</b><span>Transformation numérique &amp; IA</span></a><a href="project.html" class="c2"><b>Horizon Project</b><span>Pilotage stratégique &amp; PMO</span></a><a href="academy.html" class="c3"><b>Horizon Academy</b><span>Formation &amp; montée en compétences</span></a></div>
+        <div id="sous"><a href="pole-numerique.html" class="c1"><b>Numérique</b><span>Transformation numérique &amp; IA</span></a><a href="pole-projets.html" class="c2"><b>Projets</b><span>Pilotage stratégique &amp; PMO</span></a><a href="pole-formation.html" class="c3"><b>Formation</b><span>Formation &amp; montée en compétences</span></a></div>
       </div>
       <a href="index.html#besoins">Vos besoins</a><a href="approche.html">Notre approche</a><a href="formations.html">Formations</a>
       <a class="pill" href="contact.html">Contactez-nous</a>
@@ -37,25 +37,25 @@
     <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" placeholder="Prénom et nom" required></label>
     <label for="f-org">Organisation (facultatif)<input id="f-org" name="organisation" autocomplete="organization" placeholder="Entreprise ou institution"></label>
     <label for="f-mail">Votre e-mail<input id="f-mail" name="email" type="email" autocomplete="email" placeholder="prenom.nom@organisation.sn" required></label>
-    <label for="f-pole">Pôle concerné<select id="f-pole" name="pole"><option>Je ne sais pas encore</option><option>Horizon Consulting</option><option>Horizon Project</option><option>Horizon Academy</option></select></label>
+    <label for="f-pole">Pôle concerné<select id="f-pole" name="pole"><option>Je ne sais pas encore</option><option>Numérique</option><option>Projets</option><option>Formation</option></select></label>
     <label class="large" for="f-msg">Votre besoin<textarea id="f-msg" name="message" rows="5" placeholder="Précisez votre contexte, vos objectifs ou l’échéance visée" required></textarea></label>
     <div class="large acts"><button class="pill light" type="submit"><i></i>Préparer mon message</button><button id="copier" class="lien" type="button" hidden>Copier le message</button></div>
     <p class="large note">Votre messagerie s’ouvrira avec le message rédigé. Il ne vous restera qu’à l’envoyer.</p>
     <p id="etat" class="large" role="status"></p>
   </form>
 </div></section>
-<script id="sujets" type="application/json">{"consulting":["Horizon Consulting",""],"project":["Horizon Project",""],"academy":["Horizon Academy",""],"projet-ia":["Horizon Consulting","Intégrer l’IA dans nos métiers"],"si-sans-plan":["Horizon Consulting","Notre système d’information a grandi sans plan d’ensemble"],"programme-retard":["Horizon Project","Un programme stratégique prend du retard"],"m365":["Horizon Academy","Nos équipes utilisent mal Microsoft 365"],"cloud":["Horizon Consulting","Nous voulons moderniser nos infrastructures ou passer au Cloud"],"comites":["Horizon Project","Nos comités de pilotage n’aident plus à décider"],"methode":["Horizon Academy","Nos chefs de projet ont besoin d’une méthode commune"],"automatiser":["Horizon Consulting","Trop de tâches répétitives pourraient être automatisées"],"pmo":["Horizon Project","Nous devons créer ou renforcer un PMO"],"dirigeants-ia":["Horizon Academy","Nos dirigeants veulent comprendre ce que l’IA change"],"outils-isoles":["Horizon Consulting","Nos outils ne communiquent pas entre eux"],"budgets-risques":["Horizon Project","Nous suivons mal nos budgets et nos risques"],"qualite":["Horizon Academy","Nous voulons structurer notre démarche qualité"],"formation-projet":["Horizon Academy","Formation : Management de projet"],"formation-agile":["Horizon Academy","Formation : Méthodes Agiles"],"formation-lean":["Horizon Academy","Formation : Lean Six Sigma et qualité"],"formation-m365":["Horizon Academy","Formation : Microsoft 365"],"formation-ia":["Horizon Academy","Formation : Acculturation digitale et IA"],"formation-mesure":["Horizon Academy","Formation : Programme sur mesure"]}</script>
+<script id="sujets" type="application/json">{"pole-numerique":["Numérique",""],"pole-projets":["Projets",""],"pole-formation":["Formation",""],"projet-ia":["Numérique","Intégrer l’IA dans nos métiers"],"si-sans-plan":["Numérique","Notre système d’information a grandi sans plan d’ensemble"],"programme-retard":["Projets","Un programme stratégique prend du retard"],"m365":["Formation","Nos équipes utilisent mal Microsoft 365"],"cloud":["Numérique","Nous voulons moderniser nos infrastructures ou passer au Cloud"],"comites":["Projets","Nos comités de pilotage n’aident plus à décider"],"methode":["Formation","Nos chefs de projet ont besoin d’une méthode commune"],"automatiser":["Numérique","Trop de tâches répétitives pourraient être automatisées"],"pmo":["Projets","Nous devons créer ou renforcer un PMO"],"dirigeants-ia":["Formation","Nos dirigeants veulent comprendre ce que l’IA change"],"outils-isoles":["Numérique","Nos outils ne communiquent pas entre eux"],"budgets-risques":["Projets","Nous suivons mal nos budgets et nos risques"],"qualite":["Formation","Nous voulons structurer notre démarche qualité"],"formation-projet":["Formation","Formation : Management de projet"],"formation-agile":["Formation","Formation : Méthodes Agiles"],"formation-lean":["Formation","Formation : Lean Six Sigma et qualité"],"formation-m365":["Formation","Formation : Microsoft 365"],"formation-ia":["Formation","Formation : Acculturation digitale et IA"],"formation-mesure":["Formation","Formation : Programme sur mesure"]}</script>
 
 </main>
 <footer>
   <div class="wrap">
     <div class="pied">
-      <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon Conseil. Stratégie, Transformation, Compétences" width="230" height="92"></a>
-      <a href="consulting.html" class="c1"><b>Horizon Consulting</b>Transformation numérique &amp; IA</a>
-      <a href="project.html" class="c2"><b>Horizon Project</b>Pilotage stratégique &amp; PMO</a>
-      <a href="academy.html" class="c3"><b>Horizon Academy</b>Formation &amp; montée en compétences</a>
+      <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon. Stratégie, Transformation, Compétences" width="210" height="61"></a>
+      <a href="pole-numerique.html" class="c1"><b>Numérique</b>Transformation numérique &amp; IA</a>
+      <a href="pole-projets.html" class="c2"><b>Projets</b>Pilotage stratégique &amp; PMO</a>
+      <a href="pole-formation.html" class="c3"><b>Formation</b>Formation &amp; montée en compétences</a>
     </div>
-    <div class="legal"><strong>Horizon Conseil</strong>
+    <div class="legal"><strong>Horizon</strong>
       <p><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>

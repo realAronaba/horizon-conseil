@@ -47,7 +47,7 @@ const haut = p => `<!DOCTYPE html>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header id="haut">
   <div class="bar">
-    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Conseil, accueil" width="150" height="50"></a>
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon, accueil" width="176" height="34"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
       <div class="drop">
@@ -62,15 +62,15 @@ const haut = p => `<!DOCTYPE html>
 <main id="contenu">
 `;
 const bas = p => `
-${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appel ? p.appel[0] : 'Parlons de votre projet'}</h2><p>${p.appel ? p.appel[1] : 'Décrivez votre besoin en quelques lignes. Nous reviendrons vers vous pour en discuter.'}</p></div>${pil('contact.html' + (p.pole ? '#' + p.f : ''), p.pole ? 'Échanger avec ' + p.pole : 'Contactez-nous')}</div></section>`}
+${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appel ? p.appel[0] : 'Parlons de votre projet'}</h2><p>${p.appel ? p.appel[1] : 'Décrivez votre besoin en quelques lignes. Nous reviendrons vers vous pour en discuter.'}</p></div>${pil('contact.html' + (p.pole ? '#' + p.f : ''), p.pole ? 'Échanger avec le pôle ' + p.pole : 'Contactez-nous')}</div></section>`}
 </main>
 <footer>
   <div class="wrap">
     <div class="pied">
-      <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon Conseil. Stratégie, Transformation, Compétences" width="230" height="92"></a>
+      <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon. Stratégie, Transformation, Compétences" width="210" height="61"></a>
       ${poles.map(q => `<a href="${q.id}.html" class="c${q.n}"><b>${q.nom}</b>${q.tag}</a>`).join('\n      ')}
     </div>
-    <div class="legal"><strong>Horizon Conseil</strong>
+    <div class="legal"><strong>Horizon</strong>
       <p><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>
@@ -96,12 +96,12 @@ const formulaire = (h = 'h2') => `<section id="contact"><div class="wrap">
     <p id="etat" class="large" role="status"></p>
   </form>
 </div></section>
-<script id="sujets" type="application/json">${JSON.stringify(Object.fromEntries([...poles.map(q => [q.id, [q.nom, '']]), ['projet-ia', ['Horizon Consulting', 'Intégrer l’IA dans nos métiers']], ...besoins.map(([i, n, t]) => [i, [poles[n - 1].nom, t]]), ...themes.map(([i, h]) => [i, ['Horizon Academy', 'Formation : ' + h]])]))}</script>`;
+<script id="sujets" type="application/json">${JSON.stringify(Object.fromEntries([...poles.map(q => [q.id, [q.nom, '']]), ['projet-ia', ['Numérique', 'Intégrer l’IA dans nos métiers']], ...besoins.map(([i, n, t]) => [i, [poles[n - 1].nom, t]]), ...themes.map(([i, h]) => [i, ['Formation', 'Formation : ' + h]])]))}</script>`;
 
 const pages = [];
 const page = (f, titre, desc, corps, plus = {}) => pages.push({ f, titre, desc, corps, ...plus });
 
-page('index', 'Horizon Conseil', 'Horizon Conseil accompagne les organisations : transformation numérique et IA, pilotage stratégique et PMO, formation et montée en compétences.', `
+page('index', 'Horizon | Stratégie, transformation, compétences', 'Horizon accompagne les organisations : transformation numérique et IA, pilotage stratégique et PMO, formation et montée en compétences.', `
 <section class="tete accueil"><div class="wrap"><div>
     <h1>Bâtir aujourd’hui les organisations de&nbsp;demain.</h1>
     <p>Nous accompagnons les organisations dans leur transformation numérique, leurs projets stratégiques et la montée en compétences de leurs équipes.</p>
@@ -110,7 +110,7 @@ page('index', 'Horizon Conseil', 'Horizon Conseil accompagne les organisations :
 <nav id="reperes" aria-label="Sections de la page"><div class="wrap"><a href="#cabinet">Le cabinet</a><a href="#expertises">Nos expertises</a><a href="#besoins">Vos besoins</a><a href="#approche">Notre approche</a><a href="#formations">Formations</a><a href="#contact">Contact</a></div></nav>
 <section id="cabinet" class="wrap bloc">
   <h2 class="etroit">Un cabinet, trois métiers : <span>conseiller, piloter, former.</span></h2>
-  <article class="focus"><ul class="nuit">${[['Consulting', 'Choisir les cas d’usage et automatiser'], ['Project', 'Tenir le calendrier, le budget et les risques'], ['Academy', 'Former les équipes et ancrer les usages']].map(([p, t], i) => `<li class="c${i + 1}"><b>${p}</b>${t}</li>`).join('')}</ul>
+  <article class="focus"><ul class="nuit">${[['Numérique', 'Choisir les cas d’usage et automatiser'], ['Projets', 'Tenir le calendrier, le budget et les risques'], ['Formation', 'Former les équipes et ancrer les usages']].map(([p, t], i) => `<li class="c${i + 1}"><b>${p}</b>${t}</li>`).join('')}</ul>
     <div><h3>Focus : l’IA, du projet à l’usage</h3>
       <p>Intégrer l’IA ne se résume pas à choisir un outil. Il faut des priorités claires, des processus revus et des équipes qui savent s’en servir.</p>
       <p class="plus">Nos trois pôles se relaient sur ce parcours.</p>
@@ -120,14 +120,14 @@ page('index', 'Horizon Conseil', 'Horizon Conseil accompagne les organisations :
   <h2>Nos expertises</h2>
   <p class="chapo">Du schéma directeur au transfert de compétences, chaque pôle peut intervenir seul ou avec les deux autres.</p>
   <div class="cartes">${poles.map(q => `
-    <article class="c${q.n}">${dessin(q.id)}
+    <article class="c${q.n}">${dessin(q.art)}
       <div><p class="tag">${q.tag}</p><h3>${q.nom}</h3><ul>${li(q.resume)}</ul><a class="lien" href="${q.id}.html">${q.lien}</a></div></article>`).join('')}
   </div>
 </section>
 <section id="besoins" class="voile"><div class="wrap bloc">
   <div class="rang"><div><h2>Vos besoins</h2>
   <p class="chapo">Choisissez la situation la plus proche de la vôtre : elle sera reprise dans votre message.</p></div>
-  <div class="filtres" role="group" aria-label="Filtrer par pôle"><button type="button" aria-pressed="true" data-f="">Tous</button>${poles.map(q => `<button type="button" aria-pressed="false" data-f="${q.n}">${q.court}</button>`).join('')}</div></div>
+  <div class="filtres" role="group" aria-label="Filtrer par pôle"><button type="button" aria-pressed="true" data-f="">Tous</button>${poles.map(q => `<button type="button" aria-pressed="false" data-f="${q.n}">${q.nom}</button>`).join('')}</div></div>
   <ul class="cas">${cas(besoins)}</ul>
   <p class="suite"><button id="tout" class="lien" type="button" hidden>Voir les ${besoins.length} situations</button></p>
 </div></section>
@@ -143,8 +143,8 @@ page('index', 'Horizon Conseil', 'Horizon Conseil accompagne les organisations :
 </section>
 ${formulaire()}`, { sansAppel: 1 });
 
-for (const q of poles) page(q.id, `${q.nom} | Horizon Conseil`, q.intro, `
-<section class="tete c${q.n}"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>${q.nom}</span></p><h1>${q.titre}</h1><p>${q.intro}</p>
+for (const q of poles) page(q.id, `Pôle ${q.nom} | Horizon`, q.intro, `
+<section class="tete c${q.n}"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>Pôle ${q.nom}</span></p><h1>${q.titre}</h1><p>${q.intro}</p>
   <div class="acts">${pil('contact.html#' + q.id, q.action)}<a class="lien" href="#domaines">Voir nos domaines d’intervention</a></div></div>${symbole(q.n)}</div></section>
 <section id="domaines" class="wrap bloc c${q.n}"><p class="tag">Domaines d’intervention</p><h2 class="moyen">${q.domaines}</h2>
   <div class="trois">${q.offres.map(([k, h, t, a]) => `<article class="fiche">${icone(k)}<h3>${h}</h3><p>${t}</p><ul>${li(a)}</ul></article>`).join('')}</div>
@@ -153,27 +153,34 @@ for (const q of poles) page(q.id, `${q.nom} | Horizon Conseil`, q.intro, `
   <div class="trois">${q.suite[2].map(([a, h, t]) => `<article class="fiche simple"><small>${a}</small><h3>${h}</h3><p>${t}</p></article>`).join('')}</div></div></section>
 <section class="wrap bloc c${q.n}"><h2 class="moyen">Quelle est votre situation ?</h2>
   <p class="chapo">Choisissez la plus proche de la vôtre : elle sera reprise dans votre message.</p>
-  <ul class="cas">${cas(besoins.filter(b => b[1] === q.n), 1)}</ul></section>`, { pole: q.court, appel: q.appel });
+  <ul class="cas">${cas(besoins.filter(b => b[1] === q.n), 1)}</ul></section>`, { pole: q.nom, appel: q.appel });
 
-page('approche', 'Notre approche | Horizon Conseil', 'Fédérer, accompagner, livrer, transformer : la façon dont Horizon Conseil conduit ses missions.', `
+page('approche', 'Notre approche | Horizon', 'Fédérer, accompagner, livrer, transformer : la façon dont Horizon conduit ses missions.', `
 ${tete('Fédérer, accompagner, livrer, transformer', 'Quatre verbes, un cap : le vôtre. Une mission réussie laisse des résultats, et des équipes capables de les prolonger.', 'Notre approche', symbole())}
 <section class="wrap bloc"><ol class="detail">${etapes.map(([h, s, , t, a]) => `<li><div><h2>${h}</h2><b>${s}</b></div><p>${t}</p><div><h3>Concrètement</h3><ul>${li(a)}</ul></div></li>`).join('')}</ol></section>`, { appel: ['Par où commencer ?', 'Décrivez-nous votre situation : le cadrage part de là.'] });
 
-page('formations', 'Formations | Horizon Conseil', 'Management de projet, Agile, Lean Six Sigma, Microsoft 365, IA et programmes sur mesure pour vos équipes et vos dirigeants.', `
+page('formations', 'Formations | Horizon', 'Management de projet, Agile, Lean Six Sigma, Microsoft 365, IA et programmes sur mesure pour vos équipes et vos dirigeants.', `
 ${tete('Se former sur des situations réelles', 'Six thèmes, à combiner selon vos équipes. Le contenu et le rythme se fixent avec vous.', 'Formations', symbole(3))}
 <section class="wrap bloc themes">${themes.map(([id, h, c, p, t]) => `<details id="${id}"><summary><h2>${h}</h2><span>${c}</span><i></i></summary><div><p><b>Pour qui</b>${p}</p><p><b>Contenu</b>${t}</p><a class="lien" href="contact.html#${id}">Demander le programme</a></div></details>`).join('')}</section>`, { appel: ['Une équipe à former ?', 'Dites-nous qui former et sur quoi : nous construirons le parcours avec vous.'] });
 
-page('contact', 'Contact | Horizon Conseil', 'Contactez Horizon Conseil pour parler de votre projet de transformation, de pilotage ou de formation.', formulaire('h1'), { sansAppel: 1 });
+page('contact', 'Contact | Horizon', 'Contactez Horizon pour parler de votre projet de transformation, de pilotage ou de formation.', formulaire('h1'), { sansAppel: 1 });
 
-page('mentions-legales', 'Mentions légales | Horizon Conseil', 'Mentions légales et confidentialité du site Horizon Conseil.', `
+page('mentions-legales', 'Mentions légales | Horizon', 'Mentions légales et confidentialité du site Horizon.', `
 ${tete('Mentions légales', 'Éditeur, hébergeur et traitement de vos données.')}
-<section class="wrap bloc prose"><h2>Éditeur</h2><p>Horizon Conseil est un nom utilisé par CGS, SUARL au capital de <span data-c="capital">[montant]</span> FCFA.<br>Siège : <span data-c="adresse">[adresse]</span><br>RCCM : <span data-c="rccm">[numéro]</span><br>NINEA : <span data-c="ninea">[numéro]</span><br>Directeur de la publication : <span data-c="directeur">[nom]</span></p>
+<section class="wrap bloc prose"><h2>Éditeur</h2><p>Horizon est un nom utilisé par CGS, SUARL au capital de <span data-c="capital">[montant]</span> FCFA.<br>Siège : <span data-c="adresse">[adresse]</span><br>RCCM : <span data-c="rccm">[numéro]</span><br>NINEA : <span data-c="ninea">[numéro]</span><br>Directeur de la publication : <span data-c="directeur">[nom]</span></p>
 <p>E-mail : <span data-c="email">[adresse e-mail]</span><br>Téléphone : <span data-c="telephone">[téléphone]</span></p>
 <h2>Hébergeur</h2><p><span data-c="hebergeur">[nom et adresse de l’hébergeur]</span></p>
 <h2>Vos données</h2><p>Ce site ne dépose pas de cookie et ne mesure pas l’audience. Le formulaire prépare un message dans votre propre messagerie : le site n’enregistre rien. Le cabinet reçoit seulement ce que vous choisissez de lui envoyer.</p></section>`, { sansAppel: 1 });
 
-page('404', 'Page introuvable | Horizon Conseil', 'Cette page n’existe pas.', `
+page('404', 'Page introuvable | Horizon', 'Cette page n’existe pas.', `
 ${tete('Cette page n’existe pas', 'Le lien est peut-être ancien ou incomplet.')}<section class="wrap bloc prose">${pil('index.html', 'Retour à l’accueil', '')}</section>`, { sansAppel: 1 });
 
 for (const p of pages) fs.writeFileSync(path.join(OUT, p.f + '.html'), (haut(p) + p.corps.trim() + bas(p)).replace(/ ([:?;!])(?=[ <])/g, '\u00a0$1'));
+/* Anciennes adresses des pôles : renvoi vers les nouvelles pages */
+for (const [f, vers] of [['consulting', 'pole-numerique'], ['project', 'pole-projets'], ['academy', 'pole-formation']]) fs.writeFileSync(path.join(OUT, f + '.html'), `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | Horizon</title>
+<meta http-equiv="Content-Security-Policy" content="${csp}">
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${vers}.html"></head>
+<body><p>Cette page a changé d’adresse : <a href="${vers}.html">ouvrir la nouvelle page</a>.</p></body></html>
+`);
 console.log(pages.length + ' pages écrites dans ' + OUT);
