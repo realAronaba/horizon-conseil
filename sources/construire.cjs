@@ -70,7 +70,7 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
       <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon Conseil. Stratégie, Transformation, Compétences" width="230" height="92"></a>
       ${poles.map(q => `<a href="${q.id}.html" class="c${q.n}"><b>${q.nom}</b>${q.tag}</a>`).join('\n      ')}
     </div>
-    <div class="legal"><strong>Horizon Conseil by CGS</strong>
+    <div class="legal"><strong>Horizon Conseil</strong>
       <p><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>
