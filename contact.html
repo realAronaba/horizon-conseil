@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Contact | Horizon</title>
-<meta name="claude:search" content="Contactez Horizon pour parler de votre projet de transformation, de pilotage ou de formation. Page du site vitrine d’un cabinet de conseil, aux couleurs cobalt, vermillon et lagon.">
+<title>Contact | Horizon Impact</title>
+<meta name="claude:search" content="Contactez Horizon Impact pour parler de votre projet de transformation, de pilotage ou de formation. Page du site vitrine d’un cabinet de conseil, aux couleurs cobalt, vermillon et lagon.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Contactez Horizon pour parler de votre projet de transformation, de pilotage ou de formation.">
+<meta name="description" content="Contactez Horizon Impact pour parler de votre projet de transformation, de pilotage ou de formation.">
 <meta name="theme-color" content="#15172B">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Contact | Horizon"><meta property="og:description" content="Contactez Horizon pour parler de votre projet de transformation, de pilotage ou de formation.">
+<meta property="og:title" content="Contact | Horizon Impact"><meta property="og:description" content="Contactez Horizon Impact pour parler de votre projet de transformation, de pilotage ou de formation.">
 <link rel="icon" href="img/icone-32px.png" sizes="32x32"><link rel="apple-touch-icon" href="img/icone-180px.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -17,7 +17,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header id="haut">
   <div class="bar">
-    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon, accueil" width="176" height="34"></a>
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Impact, accueil" width="270" height="30"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
       <div class="drop">
@@ -34,13 +34,13 @@
   <div><h1>Parlons de votre projet</h1><p>Décrivez votre besoin en quelques lignes. Nous reviendrons vers vous pour en discuter.</p>
     <dl><dt>E-mail</dt><dd data-c="email">[adresse e-mail]</dd><dt>Téléphone</dt><dd data-c="telephone">[téléphone]</dd></dl></div>
   <form id="form" novalidate>
-    <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" placeholder="Prénom et nom" required></label>
-    <label for="f-org">Organisation (facultatif)<input id="f-org" name="organisation" autocomplete="organization" placeholder="Entreprise ou institution"></label>
-    <label for="f-mail">Votre e-mail<input id="f-mail" name="email" type="email" autocomplete="email" placeholder="prenom.nom@organisation.sn" required></label>
+    <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" maxlength="100" placeholder="Prénom et nom" required></label>
+    <label for="f-org">Organisation (facultatif)<input id="f-org" name="organisation" autocomplete="organization" maxlength="120" placeholder="Entreprise ou institution"></label>
+    <label for="f-mail">Votre e-mail<input id="f-mail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="prenom.nom@organisation.sn" required></label>
     <label for="f-pole">Pôle concerné<select id="f-pole" name="pole"><option>Je ne sais pas encore</option><option>Numérique</option><option>Projets</option><option>Formation</option></select></label>
-    <label class="large" for="f-msg">Votre besoin<textarea id="f-msg" name="message" rows="5" placeholder="Précisez votre contexte, vos objectifs ou l’échéance visée" required></textarea></label>
+    <label class="large" for="f-msg">Votre besoin<textarea id="f-msg" name="message" rows="5" maxlength="2000" placeholder="Précisez votre contexte, vos objectifs ou l’échéance visée" required></textarea></label>
     <div class="large acts"><button class="pill light" type="submit"><i></i>Préparer mon message</button><button id="copier" class="lien" type="button" hidden>Copier le message</button></div>
-    <p class="large note">Votre messagerie s’ouvrira avec le message rédigé. Il ne vous restera qu’à l’envoyer.</p>
+    <p class="large note">Votre messagerie s’ouvrira avec le message rédigé. Il ne vous restera qu’à l’envoyer. N’y mettez ni mot de passe ni donnée bancaire. <a href="mentions-legales.html#donnees">Vos données</a></p>
     <p id="etat" class="large" role="status"></p>
   </form>
 </div></section>
@@ -50,12 +50,12 @@
 <footer>
   <div class="wrap">
     <div class="pied">
-      <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon. Stratégie, Transformation, Compétences" width="210" height="61"></a>
+      <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon Impact. Stratégie, Transformation, Compétences" width="210" height="99"></a>
       <a href="pole-numerique.html" class="c1"><b>Numérique</b>Transformation numérique &amp; IA</a>
       <a href="pole-projets.html" class="c2"><b>Projets</b>Pilotage stratégique &amp; PMO</a>
       <a href="pole-formation.html" class="c3"><b>Formation</b>Formation &amp; montée en compétences</a>
     </div>
-    <div class="legal"><strong>Horizon</strong>
+    <div class="legal"><strong>Horizon Impact</strong>
       <p><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>

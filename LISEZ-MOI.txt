@@ -1,4 +1,4 @@
-Site Horizon
+Site Horizon Impact
 
 Voir le site : double-cliquer sur index.html. Aucune installation ni connexion Internet n'est nécessaire.
 Coordonnées et mentions de CGS : js/config.js. Elles s'affichent sur les pages Contact, Accueil et Mentions légales.
