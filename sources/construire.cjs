@@ -47,7 +47,7 @@ const haut = p => `<!DOCTYPE html>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header id="haut">
   <div class="bar">
-    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon, accueil" width="176" height="34"></a>
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Impact, accueil" width="270" height="30"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
       <div class="drop">
@@ -67,10 +67,10 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
 <footer>
   <div class="wrap">
     <div class="pied">
-      <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon. Stratégie, Transformation, Compétences" width="210" height="61"></a>
+      <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon Impact. Stratégie, Transformation, Compétences" width="210" height="99"></a>
       ${poles.map(q => `<a href="${q.id}.html" class="c${q.n}"><b>${q.nom}</b>${q.tag}</a>`).join('\n      ')}
     </div>
-    <div class="legal"><strong>Horizon</strong>
+    <div class="legal"><strong>Horizon Impact</strong>
       <p><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>
@@ -86,13 +86,13 @@ const formulaire = (h = 'h2') => `<section id="contact"><div class="wrap">
   <div><${h}>Parlons de votre projet</${h}><p>Décrivez votre besoin en quelques lignes. Nous reviendrons vers vous pour en discuter.</p>
     <dl><dt>E-mail</dt><dd data-c="email">[adresse e-mail]</dd><dt>Téléphone</dt><dd data-c="telephone">[téléphone]</dd></dl></div>
   <form id="form" novalidate>
-    <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" placeholder="Prénom et nom" required></label>
-    <label for="f-org">Organisation (facultatif)<input id="f-org" name="organisation" autocomplete="organization" placeholder="Entreprise ou institution"></label>
-    <label for="f-mail">Votre e-mail<input id="f-mail" name="email" type="email" autocomplete="email" placeholder="prenom.nom@organisation.sn" required></label>
+    <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" maxlength="100" placeholder="Prénom et nom" required></label>
+    <label for="f-org">Organisation (facultatif)<input id="f-org" name="organisation" autocomplete="organization" maxlength="120" placeholder="Entreprise ou institution"></label>
+    <label for="f-mail">Votre e-mail<input id="f-mail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="prenom.nom@organisation.sn" required></label>
     <label for="f-pole">Pôle concerné<select id="f-pole" name="pole"><option>Je ne sais pas encore</option>${poles.map(q => `<option>${q.nom}</option>`).join('')}</select></label>
-    <label class="large" for="f-msg">Votre besoin<textarea id="f-msg" name="message" rows="5" placeholder="Précisez votre contexte, vos objectifs ou l’échéance visée" required></textarea></label>
+    <label class="large" for="f-msg">Votre besoin<textarea id="f-msg" name="message" rows="5" maxlength="2000" placeholder="Précisez votre contexte, vos objectifs ou l’échéance visée" required></textarea></label>
     <div class="large acts"><button class="pill light" type="submit"><i></i>Préparer mon message</button><button id="copier" class="lien" type="button" hidden>Copier le message</button></div>
-    <p class="large note">Votre messagerie s’ouvrira avec le message rédigé. Il ne vous restera qu’à l’envoyer.</p>
+    <p class="large note">Votre messagerie s’ouvrira avec le message rédigé. Il ne vous restera qu’à l’envoyer. N’y mettez ni mot de passe ni donnée bancaire. <a href="mentions-legales.html#donnees">Vos données</a></p>
     <p id="etat" class="large" role="status"></p>
   </form>
 </div></section>
@@ -101,7 +101,7 @@ const formulaire = (h = 'h2') => `<section id="contact"><div class="wrap">
 const pages = [];
 const page = (f, titre, desc, corps, plus = {}) => pages.push({ f, titre, desc, corps, ...plus });
 
-page('index', 'Horizon | Stratégie, transformation, compétences', 'Horizon accompagne les organisations : transformation numérique et IA, pilotage stratégique et PMO, formation et montée en compétences.', `
+page('index', 'Horizon Impact | Stratégie, transformation, compétences', 'Horizon Impact accompagne les organisations : transformation numérique et IA, pilotage stratégique et PMO, formation et montée en compétences.', `
 <section class="tete accueil"><div class="wrap"><div>
     <h1>Bâtir aujourd’hui les organisations de&nbsp;demain.</h1>
     <p>Nous accompagnons les organisations dans leur transformation numérique, leurs projets stratégiques et la montée en compétences de leurs équipes.</p>
@@ -143,7 +143,7 @@ page('index', 'Horizon | Stratégie, transformation, compétences', 'Horizon acc
 </section>
 ${formulaire()}`, { sansAppel: 1 });
 
-for (const q of poles) page(q.id, `Pôle ${q.nom} | Horizon`, q.intro, `
+for (const q of poles) page(q.id, `Pôle ${q.nom} | Horizon Impact`, q.intro, `
 <section class="tete c${q.n}"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>Pôle ${q.nom}</span></p><h1>${q.titre}</h1><p>${q.intro}</p>
   <div class="acts">${pil('contact.html#' + q.id, q.action)}<a class="lien" href="#domaines">Voir nos domaines d’intervention</a></div></div>${symbole(q.n)}</div></section>
 <section id="domaines" class="wrap bloc c${q.n}"><p class="tag">Domaines d’intervention</p><h2 class="moyen">${q.domaines}</h2>
@@ -155,30 +155,32 @@ for (const q of poles) page(q.id, `Pôle ${q.nom} | Horizon`, q.intro, `
   <p class="chapo">Choisissez la plus proche de la vôtre : elle sera reprise dans votre message.</p>
   <ul class="cas">${cas(besoins.filter(b => b[1] === q.n), 1)}</ul></section>`, { pole: q.nom, appel: q.appel });
 
-page('approche', 'Notre approche | Horizon', 'Fédérer, accompagner, livrer, transformer : la façon dont Horizon conduit ses missions.', `
+page('approche', 'Notre approche | Horizon Impact', 'Fédérer, accompagner, livrer, transformer : la façon dont Horizon Impact conduit ses missions.', `
 ${tete('Fédérer, accompagner, livrer, transformer', 'Quatre verbes, un cap : le vôtre. Une mission réussie laisse des résultats, et des équipes capables de les prolonger.', 'Notre approche', symbole())}
 <section class="wrap bloc"><ol class="detail">${etapes.map(([h, s, , t, a]) => `<li><div><h2>${h}</h2><b>${s}</b></div><p>${t}</p><div><h3>Concrètement</h3><ul>${li(a)}</ul></div></li>`).join('')}</ol></section>`, { appel: ['Par où commencer ?', 'Décrivez-nous votre situation : le cadrage part de là.'] });
 
-page('formations', 'Formations | Horizon', 'Management de projet, Agile, Lean Six Sigma, Microsoft 365, IA et programmes sur mesure pour vos équipes et vos dirigeants.', `
+page('formations', 'Formations | Horizon Impact', 'Management de projet, Agile, Lean Six Sigma, Microsoft 365, IA et programmes sur mesure pour vos équipes et vos dirigeants.', `
 ${tete('Se former sur des situations réelles', 'Six thèmes, à combiner selon vos équipes. Le contenu et le rythme se fixent avec vous.', 'Formations', symbole(3))}
 <section class="wrap bloc themes">${themes.map(([id, h, c, p, t]) => `<details id="${id}"><summary><h2>${h}</h2><span>${c}</span><i></i></summary><div><p><b>Pour qui</b>${p}</p><p><b>Contenu</b>${t}</p><a class="lien" href="contact.html#${id}">Demander le programme</a></div></details>`).join('')}</section>`, { appel: ['Une équipe à former ?', 'Dites-nous qui former et sur quoi : nous construirons le parcours avec vous.'] });
 
-page('contact', 'Contact | Horizon', 'Contactez Horizon pour parler de votre projet de transformation, de pilotage ou de formation.', formulaire('h1'), { sansAppel: 1 });
+page('contact', 'Contact | Horizon Impact', 'Contactez Horizon Impact pour parler de votre projet de transformation, de pilotage ou de formation.', formulaire('h1'), { sansAppel: 1 });
 
-page('mentions-legales', 'Mentions légales | Horizon', 'Mentions légales et confidentialité du site Horizon.', `
-${tete('Mentions légales', 'Éditeur, hébergeur et traitement de vos données.')}
-<section class="wrap bloc prose"><h2>Éditeur</h2><p>Horizon est un nom utilisé par CGS, SUARL au capital de <span data-c="capital">[montant]</span> FCFA.<br>Siège : <span data-c="adresse">[adresse]</span><br>RCCM : <span data-c="rccm">[numéro]</span><br>NINEA : <span data-c="ninea">[numéro]</span><br>Directeur de la publication : <span data-c="directeur">[nom]</span></p>
+page('mentions-legales', 'Mentions légales | Horizon Impact', 'Mentions légales et confidentialité du site Horizon Impact.', `
+${tete('Mentions légales', 'Éditeur du site et traitement de vos données.')}
+<section class="wrap bloc prose"><h2>Éditeur</h2><p>Horizon Impact est un nom utilisé par CGS, SUARL<span data-si hidden> au capital de <span data-c="capital"></span> FCFA</span>.<span data-si hidden><br>Siège : <span data-c="adresse"></span></span><span data-si hidden><br>RCCM : <span data-c="rccm"></span></span><span data-si hidden><br>NINEA : <span data-c="ninea"></span></span><span data-si hidden><br>Directeur de la publication : <span data-c="directeur"></span></span></p>
 <p>E-mail : <span data-c="email">[adresse e-mail]</span><br>Téléphone : <span data-c="telephone">[téléphone]</span></p>
-<h2>Hébergeur</h2><p><span data-c="hebergeur">[nom et adresse de l’hébergeur]</span></p>
-<h2>Vos données</h2><p>Ce site ne dépose pas de cookie et ne mesure pas l’audience. Le formulaire prépare un message dans votre propre messagerie : le site n’enregistre rien. Le cabinet reçoit seulement ce que vous choisissez de lui envoyer.</p></section>`, { sansAppel: 1 });
+<div data-si hidden><h2>Hébergeur</h2><p><span data-c="hebergeur"></span></p></div>
+<h2 id="donnees">Vos données</h2><p>Ce site ne dépose pas de cookie et ne mesure pas l’audience. Le formulaire prépare un message dans votre propre messagerie : le site n’enregistre rien. Le cabinet reçoit seulement ce que vous choisissez de lui envoyer.</p>
+<p>Votre nom, votre organisation, votre e-mail et votre message servent uniquement à répondre à votre demande.<span data-si hidden> Ils sont conservés <span data-c="conservation"></span>.</span></p>
+<p>Vous pouvez demander à consulter, corriger ou supprimer ces informations, ou vous opposer à leur utilisation, en écrivant à l’adresse ci-dessus. Le traitement des données personnelles est encadré au Sénégal par la loi n° 2008-12 du 25 janvier 2008, sous le contrôle de la Commission de protection des données personnelles (CDP).</p></section>`, { sansAppel: 1 });
 
-page('404', 'Page introuvable | Horizon', 'Cette page n’existe pas.', `
+page('404', 'Page introuvable | Horizon Impact', 'Cette page n’existe pas.', `
 ${tete('Cette page n’existe pas', 'Le lien est peut-être ancien ou incomplet.')}<section class="wrap bloc prose">${pil('index.html', 'Retour à l’accueil', '')}</section>`, { sansAppel: 1 });
 
 for (const p of pages) fs.writeFileSync(path.join(OUT, p.f + '.html'), (haut(p) + p.corps.trim() + bas(p)).replace(/ ([:?;!])(?=[ <])/g, '\u00a0$1'));
 /* Anciennes adresses des pôles : renvoi vers les nouvelles pages */
 for (const [f, vers] of [['consulting', 'pole-numerique'], ['project', 'pole-projets'], ['academy', 'pole-formation']]) fs.writeFileSync(path.join(OUT, f + '.html'), `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | Horizon</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | Horizon Impact</title>
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${vers}.html"></head>
 <body><p>Cette page a changé d’adresse : <a href="${vers}.html">ouvrir la nouvelle page</a>.</p></body></html>

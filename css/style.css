@@ -27,7 +27,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 1px 0 #DDE0EC}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px;width:min(1240px,100% - clamp(36px,8vw,102px));margin-inline:auto}
-.logo img{display:block;width:176px;height:auto}
+.logo img{display:block;width:clamp(225px,20vw,270px);height:auto}
 #menu{display:flex;align-items:center;gap:32px}#menu a,#exp{text-decoration:none;font-size:16px}
 #menu>a:not(.pill):hover,#exp:hover,#menu [aria-current],#exp.ici{color:var(--cobalt)}#menu>[aria-current]{font-weight:600}#menu .pill{color:#fff}
 #exp{background:none;border:0;padding:10px 0;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600}#burger{display:none}
@@ -115,7 +115,7 @@ footer{background:var(--encre);color:#fff;padding:48px 0 40px}
  .themes summary{grid-template-columns:minmax(0,1fr) 24px}.themes summary span{grid-row:2}.themes details>div{grid-template-columns:1fr}.themes .lien{grid-column:1}
 }
 @media(max-width:640px){
- .tete .wrap,form,.pied{grid-template-columns:1fr}.tete .symbole{width:170px;margin-top:12px}.logo img{width:150px}.fiche,.etapes li{padding:26px 24px}
+ .tete .wrap,form,.pied{grid-template-columns:1fr}.tete .symbole{width:170px;margin-top:12px}.logo img{width:200px}.fiche,.etapes li{padding:26px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{#burger,form{display:none}header{position:static}}

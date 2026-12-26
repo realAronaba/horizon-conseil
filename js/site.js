@@ -7,6 +7,7 @@ for (const e of $$('[data-c]')) {
   const k = e.dataset.c, v = cfg[k];
   if (!v) continue;
   e.textContent = v;
+  e.closest('[data-si]')?.removeAttribute('hidden');
   if (k === 'email' || k === 'telephone') {
     const a = document.createElement('a');
     a.href = k === 'email' ? 'mailto:' + v : 'tel:' + v.replace(/[^+\d]/g, '');
@@ -45,7 +46,8 @@ const form = $('#form'), etat = $('#etat'), copier = $('#copier'), msg = $('#f-m
 /* Le lien suivi (contact.html#sujet) choisit le pôle et amorce le message */
 const sujets = JSON.parse($('#sujets').textContent);
 const amorce = () => {
-  const v = sujets[location.hash.slice(1)]; if (!v) return;
+  const k = location.hash.slice(1); if (!Object.prototype.hasOwnProperty.call(sujets, k)) return;
+  const v = sujets[k];
   $('#f-pole').value = v[0];
   if (v[1] && (!msg.value.trim() || msg.value === msg.dataset.auto)) msg.value = msg.dataset.auto = v[1] + '.\n';
 };
