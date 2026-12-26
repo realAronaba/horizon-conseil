@@ -23,10 +23,16 @@ const icones = {
   marches: '<path d="M3 20h18V5h-5v5h-5v5H3z"/>', ecran: '<path d="M3 4h18v12H3zM8 21h8M12 16v5"/>', pieces: '<path d="M4 4h7v7H4zM13 13h7v7h-7zM4 13h7v7H4zM16.500 4v7M13 7.500h7"/>' };
 const icone = k => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${icones[k]}</g></svg>`;
 
+/* Règles de sécurité appliquées par le navigateur : seuls les fichiers du site sont chargés,
+   aucun script ni style écrit dans la page, aucun envoi de formulaire vers un serveur.
+   Un service externe (vidéo, statistiques, carte) devra être ajouté ici pour fonctionner. */
+const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
+
 const haut = p => `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${csp}">
 <title>${p.titre}</title>
 <meta name="claude:search" content="${p.desc} Page du site vitrine d’un cabinet de conseil, aux couleurs cobalt, vermillon et lagon.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
