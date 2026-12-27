@@ -4,6 +4,8 @@ const { poles, besoins, formations, etapes, instances, valeurs } = require('./co
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 /* Adresse publique, à changer ici quand le domaine sera choisi */
 const SITE = 'https://realaronaba.github.io/horizon-impact/';
+/* Empreinte du contenu dans l'adresse : après une mise à jour, le navigateur ne réutilise pas l'ancien fichier */
+const version = f => `${f}?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', f))).digest('hex').slice(0, 8)}`;
 const li = a => a.map(x => `<li>${x}</li>`).join('');
 const pil = (h, t, k = 'light') => `<a class="pill ${k}" href="${h}"><i></i>${t}</a>`;
 const photo = (n, cl = '', paresse = 1) => `<img class="photo ${cl}" src="img/${n}.jpg" alt="" width="1280" height="853"${paresse ? ' loading="lazy"' : ''}>`;
@@ -39,7 +41,7 @@ const haut = p => `<!DOCTYPE html>
 <meta property="og:url" content="${SITE}${p.f === 'index' ? '' : p.f + '.html'}"><meta property="og:image" content="${SITE}img/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Horizon Impact. Conseil en numérique, pilotage de projet et formation."><meta name="twitter:card" content="summary_large_image">
 ${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${p.f === 'index' ? '' : p.f + '.html'}">`}
 <link rel="icon" href="img/icone-32px.png" sizes="32x32"><link rel="apple-touch-icon" href="img/icone-180px.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="${version('css/style.css')}">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -71,8 +73,8 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
       <p><a href="qui-sommes-nous.html">Qui sommes-nous</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>
-<script src="js/config.js"></script>
-<script src="js/site.js"></script>
+<script src="${version('js/config.js')}"></script>
+<script src="${version('js/site.js')}"></script>
 </body>
 </html>
 `;
