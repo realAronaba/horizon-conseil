@@ -5,50 +5,46 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Contact | Horizon Impact</title>
-<meta name="claude:search" content="Contactez Horizon Impact pour parler de votre projet de transformation, de pilotage ou de formation. Page du site vitrine d’un cabinet de conseil, aux couleurs cobalt, vermillon et lagon.">
+<meta name="claude:search" content="Contactez Horizon Impact par e-mail, par téléphone ou avec le formulaire. Page du site vitrine d’un cabinet de conseil, aux couleurs cobalt, vermillon et lagon.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Contactez Horizon Impact pour parler de votre projet de transformation, de pilotage ou de formation.">
+<meta name="description" content="Contactez Horizon Impact par e-mail, par téléphone ou avec le formulaire.">
 <meta name="theme-color" content="#15172B">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Contact | Horizon Impact"><meta property="og:description" content="Contactez Horizon Impact pour parler de votre projet de transformation, de pilotage ou de formation.">
-<meta property="og:url" content="https://realaronaba.github.io/horizon-conseil/contact.html"><meta property="og:image" content="https://realaronaba.github.io/horizon-conseil/img/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Horizon Impact. Bâtir aujourd’hui les organisations de demain."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Contact | Horizon Impact"><meta property="og:description" content="Contactez Horizon Impact par e-mail, par téléphone ou avec le formulaire.">
+<meta property="og:url" content="https://realaronaba.github.io/horizon-conseil/contact.html"><meta property="og:image" content="https://realaronaba.github.io/horizon-conseil/img/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Horizon Impact. Conseil en numérique, pilotage de projet et formation."><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://realaronaba.github.io/horizon-conseil/contact.html">
 <link rel="icon" href="img/icone-32px.png" sizes="32x32"><link rel="apple-touch-icon" href="img/icone-180px.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
+<div class="infos"><div class="wrap"><span data-c="telephone"></span><span data-c="email"></span></div></div>
 <header id="haut">
   <div class="bar">
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Impact, accueil" width="270" height="30"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
-      <div class="drop">
-        <button id="exp" type="button" aria-expanded="false" aria-controls="sous">Nos expertises <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-        <div id="sous"><a href="pole-numerique.html" class="c1"><b>Numérique</b><span>Transformation numérique &amp; IA</span></a><a href="pole-projets.html" class="c2"><b>Projets</b><span>Pilotage stratégique &amp; PMO</span></a><a href="pole-formation.html" class="c3"><b>Formation</b><span>Formation &amp; montée en compétences</span></a></div>
-      </div>
-      <a href="index.html#besoins">Vos besoins</a><a href="approche.html">Notre approche</a><a href="formations.html">Formations</a>
+      <a href="pole-numerique.html">Numérique</a><a href="pole-projets.html">Pilotage de projet</a><a href="pole-formation.html">Formation</a><a href="approche.html">Notre approche</a>
       <a class="pill" href="contact.html">Contactez-nous</a>
     </nav>
   </div>
 </header>
 <main id="contenu">
 <section id="contact"><div class="wrap">
-  <div><h1>Parlons de votre projet</h1><p>Décrivez votre besoin en quelques lignes. Nous reviendrons vers vous pour en discuter.</p>
+  <div><h1>Parlons de votre projet</h1><p>Expliquez votre besoin en quelques lignes, par e-mail ou par téléphone. Nous reviendrons vers vous.</p>
     <dl><dt>E-mail</dt><dd data-c="email">[adresse e-mail]</dd><dt>Téléphone</dt><dd data-c="telephone">[téléphone]</dd></dl></div>
   <form id="form" novalidate>
     <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" maxlength="100" placeholder="Prénom et nom" required></label>
     <label for="f-org">Organisation (facultatif)<input id="f-org" name="organisation" autocomplete="organization" maxlength="120" placeholder="Entreprise ou institution"></label>
     <label for="f-mail">Votre e-mail<input id="f-mail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="prenom.nom@organisation.sn" required></label>
-    <label for="f-pole">Pôle concerné<select id="f-pole" name="pole"><option>Je ne sais pas encore</option><option>Numérique</option><option>Projets</option><option>Formation</option></select></label>
-    <label class="large" for="f-msg">Votre besoin<textarea id="f-msg" name="message" rows="5" maxlength="2000" placeholder="Précisez votre contexte, vos objectifs ou l’échéance visée" required></textarea></label>
+    <label for="f-pole">Votre demande concerne<select id="f-pole" name="pole"><option>Je ne sais pas encore</option><option>Numérique</option><option>Pilotage de projet</option><option>Formation</option></select></label>
+    <label class="large" for="f-msg">Votre message<textarea id="f-msg" name="message" rows="5" maxlength="2000" placeholder="Expliquez votre besoin en quelques lignes" required></textarea></label>
     <div class="large acts"><button class="pill light" type="submit"><i></i>Préparer mon message</button><button id="copier" class="lien" type="button" hidden>Copier le message</button></div>
     <p class="large note">Votre messagerie s’ouvrira avec le message rédigé. Il ne vous restera qu’à l’envoyer. N’y mettez ni mot de passe ni donnée bancaire. <a href="mentions-legales.html#donnees">Vos données</a></p>
     <p id="etat" class="large" role="status"></p>
   </form>
 </div></section>
-<script id="sujets" type="application/json">{"pole-numerique":["Numérique",""],"pole-projets":["Projets",""],"pole-formation":["Formation",""],"projet-ia":["Numérique","Intégrer l’IA dans nos métiers"],"si-sans-plan":["Numérique","Notre système d’information a grandi sans plan d’ensemble"],"programme-retard":["Projets","Un programme stratégique prend du retard"],"m365":["Formation","Nos équipes utilisent mal Microsoft 365"],"cloud":["Numérique","Nous voulons moderniser nos infrastructures ou passer au Cloud"],"comites":["Projets","Nos comités de pilotage n’aident plus à décider"],"methode":["Formation","Nos chefs de projet ont besoin d’une méthode commune"],"automatiser":["Numérique","Trop de tâches répétitives pourraient être automatisées"],"pmo":["Projets","Nous devons créer ou renforcer un PMO"],"dirigeants-ia":["Formation","Nos dirigeants veulent comprendre ce que l’IA change"],"outils-isoles":["Numérique","Nos outils ne communiquent pas entre eux"],"budgets-risques":["Projets","Nous suivons mal nos budgets et nos risques"],"qualite":["Formation","Nous voulons structurer notre démarche qualité"],"m365-2-jours":["Formation","Formation : Mieux collaborer avec Microsoft 365 (2 jours)"],"formation-projet":["Formation","Formation : Management de projet"],"formation-agile":["Formation","Formation : Méthodes Agiles"],"formation-lean":["Formation","Formation : Lean Six Sigma et qualité"],"formation-m365":["Formation","Formation : Microsoft 365"],"formation-ia":["Formation","Formation : Acculturation digitale et IA"],"formation-mesure":["Formation","Formation : Programme sur mesure"]}</script>
-<section class="wrap bloc faq"><h2 class="moyen">Avant d’écrire</h2><dl><div><dt>Peut-on faire appel à un seul pôle ?</dt><dd>Oui. Chaque pôle intervient seul ou avec les deux autres, selon votre besoin.</dd></div><div><dt>Que préparer avant le premier échange ?</dt><dd>Rien de formel. Quelques lignes suffisent : votre situation, ce qui vous gêne le plus et l’échéance que vous visez.</dd></div><div><dt>Je ne sais pas quel pôle choisir.</dt><dd>Laissez « Je ne sais pas encore » et décrivez la situation. Vous pouvez aussi faire le point en trois réponses sur la page d’accueil.</dd></div><div><dt>Le contenu d’une formation peut-il être adapté ?</dt><dd>Oui. Le contenu, le rythme et les exercices se définissent avec vous, à partir de vos situations de travail.</dd></div></dl></section>
+<script id="sujets" type="application/json">{"pole-numerique":["Numérique",""],"pole-projets":["Pilotage de projet",""],"pole-formation":["Formation",""],"projet-ia":["Numérique","Un projet d’intelligence artificielle"],"si-sans-plan":["Numérique","Mettre de l’ordre dans nos outils informatiques"],"cloud":["Numérique","Passer au Cloud"],"automatiser":["Numérique","Automatiser des tâches répétitives"],"outils-isoles":["Numérique","Relier nos outils entre eux"],"programme-retard":["Pilotage de projet","Remettre sur les rails un projet en retard"],"comites":["Pilotage de projet","Rendre nos comités de pilotage plus utiles"],"pmo":["Pilotage de projet","Créer un bureau des projets (PMO)"],"budgets-risques":["Pilotage de projet","Mieux suivre le budget et les risques"],"m365":["Formation","Mieux utiliser Microsoft 365"],"methode":["Formation","Donner une méthode commune à nos chefs de projet"],"dirigeants-ia":["Formation","Faire découvrir l’IA à nos dirigeants"],"qualite":["Formation","Améliorer la qualité de notre travail"],"formation-m365":["Formation","Formation : Microsoft 365"],"formation-projet":["Formation","Formation : Gestion de projet"],"formation-agile":["Formation","Formation : Méthodes Agiles"],"formation-lean":["Formation","Formation : Lean Six Sigma et qualité"],"formation-ia":["Formation","Formation : Outils numériques et IA"],"formation-mesure":["Formation","Formation : Formation sur mesure"]}</script>
 
 </main>
 <footer>
@@ -59,7 +55,7 @@
       <a href="pole-projets.html" class="c2"><b>Projets</b>Pilotage stratégique &amp; PMO</a>
       <a href="pole-formation.html" class="c3"><b>Formation</b>Formation &amp; montée en compétences</a>
     </div>
-    <div class="legal"><strong>Horizon Impact</strong>
+    <div class="legal"><span>© 2026 Horizon Impact</span>
       <p><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>
