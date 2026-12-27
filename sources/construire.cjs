@@ -163,7 +163,7 @@ page('contact', 'Contact | Horizon Impact', 'Contactez Horizon Impact par e-mail
 
 page('mentions-legales', 'Mentions légales | Horizon Impact', 'Mentions légales et confidentialité du site Horizon Impact.', `
 ${tete('Mentions légales', 'Éditeur du site et traitement de vos données.')}
-<section class="wrap bloc prose"><h2>Éditeur</h2><p>Horizon Impact est un nom utilisé par CGS, SUARL<span data-si hidden> au capital de <span data-c="capital"></span> FCFA</span>.<span data-si hidden><br>Siège : <span data-c="adresse"></span></span><span data-si hidden><br>RCCM : <span data-c="rccm"></span></span><span data-si hidden><br>NINEA : <span data-c="ninea"></span></span><span data-si hidden><br>Directeur de la publication : <span data-c="directeur"></span></span></p>
+<section class="wrap bloc prose"><h2>Éditeur</h2><p>Horizon Impact<span data-si hidden><br>Capital : <span data-c="capital"></span> FCFA</span><span data-si hidden><br>Siège : <span data-c="adresse"></span></span><span data-si hidden><br>RCCM : <span data-c="rccm"></span></span><span data-si hidden><br>NINEA : <span data-c="ninea"></span></span><span data-si hidden><br>Directeur de la publication : <span data-c="directeur"></span></span></p>
 <p>E-mail : <span data-c="email">[adresse e-mail]</span><br>Téléphone : <span data-c="telephone">[téléphone]</span></p>
 <div data-si hidden><h2>Hébergeur</h2><p><span data-c="hebergeur"></span></p></div>
 <h2 id="donnees">Vos données</h2><p>Ce site ne dépose pas de cookie et ne mesure pas l’audience. Le formulaire prépare un message dans votre propre messagerie : le site n’enregistre rien. Le cabinet reçoit seulement ce que vous choisissez de lui envoyer.</p>
