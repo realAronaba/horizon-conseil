@@ -8,7 +8,7 @@ const SITE = 'https://realaronaba.github.io/horizon-impact/';
 const version = f => `${f}?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', f))).digest('hex').slice(0, 8)}`;
 const li = a => a.map(x => `<li>${x}</li>`).join('');
 const pil = (h, t, k = 'light') => `<a class="pill ${k}" href="${h}"><i></i>${t}</a>`;
-const photo = (n, cl = '', paresse = 1) => `<img class="photo ${cl}" src="img/${n}.jpg" alt="" width="1280" height="853"${paresse ? ' loading="lazy"' : ''}>`;
+const photo = (n, cl = '', paresse = 1) => `<img class="photo ${cl}" src="${version(`img/${n}.jpg`)}" alt="" width="1280" height="853"${paresse ? ' loading="lazy"' : ''}>`;
 /* Symbole de la charte ; n = pôle allumé, 0 = les trois */
 const symbole = (n = 0, cl = '') => { const c = ['#6F8BFF', '#FF7A57', '#3CC4AF'].map((x, i) => !n || n === i + 1 ? x : '#363852');
   return `<svg class="symbole ${cl}" viewBox="0 0 100 100" aria-hidden="true"><path fill="${c[0]}" d="M0 30L27 21.9V100H0Z"/><path fill="${c[1]}" d="M32 50H68V73H32Z"/><path fill="${c[2]}" d="M73 8.1L100 0V100H73Z"/></svg>`; };
@@ -168,9 +168,7 @@ ${tete('Mentions légales', 'Éditeur du site et traitement de vos données.')}
 <div data-si hidden><h2>Hébergeur</h2><p><span data-c="hebergeur"></span></p></div>
 <h2 id="donnees">Vos données</h2><p>Ce site ne dépose pas de cookie et ne mesure pas l’audience. Le formulaire prépare un message dans votre propre messagerie : le site n’enregistre rien. Le cabinet reçoit seulement ce que vous choisissez de lui envoyer.</p>
 <p>Votre nom, votre organisation, votre e-mail et votre message servent uniquement à répondre à votre demande.<span data-si hidden> Ils sont conservés <span data-c="conservation"></span>.</span></p>
-<p>Vous pouvez demander à consulter, corriger ou supprimer ces informations, ou vous opposer à leur utilisation, en écrivant à l’adresse ci-dessus. Le traitement des données personnelles est encadré au Sénégal par la loi n° 2008-12 du 25 janvier 2008, sous le contrôle de la Commission de protection des données personnelles (CDP).</p>
-<h2 id="photos">Crédits photo</h2><p>Les photos illustrent nos métiers. Les personnes visibles ne font pas partie du cabinet.</p>
-<p>Pilotage de projet et formation : WOCinTech Chat, licence <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, photos recadrées (<a href="https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_165_(25388903254).jpg" rel="noopener">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_61_(25926639341).jpg" rel="noopener">2</a>). Numérique : Derrick Coetzee, <a href="https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg" rel="noopener">domaine public (CC0)</a>. Intelligence artificielle : image créée avec une IA.</p></section>`, { sansAppel: 1 });
+<p>Vous pouvez demander à consulter, corriger ou supprimer ces informations, ou vous opposer à leur utilisation, en écrivant à l’adresse ci-dessus. Le traitement des données personnelles est encadré au Sénégal par la loi n° 2008-12 du 25 janvier 2008, sous le contrôle de la Commission de protection des données personnelles (CDP).</p></section>`, { sansAppel: 1 });
 
 page('404', 'Page introuvable | Horizon Impact', 'Cette page n’existe pas.', `
 ${tete('Page introuvable', 'Le lien est peut-être ancien ou incomplet.')}<section class="wrap bloc">${pil('index.html', 'Retour à l’accueil', '')}</section>`, { sansAppel: 1 });
