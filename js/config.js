@@ -3,7 +3,7 @@
 window.HORIZON = Object.freeze({
   email: 'horizon.sn@outlook.com',
   telephone: '+221 71 031 33 88',
-  adresse: '',      // siège de CGS
+  adresse: '',      // siège
   capital: '',      // montant, sans « FCFA »
   rccm: '',
   ninea: '',

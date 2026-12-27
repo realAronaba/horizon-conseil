@@ -1,7 +1,7 @@
 Site Horizon Impact
 
 Voir le site : double-cliquer sur index.html. Aucune installation ni connexion Internet n'est nécessaire.
-Coordonnées et mentions de CGS : js/config.js. Elles s'affichent sur les pages Contact, Accueil et Mentions légales.
+Coordonnées et mentions légales : js/config.js. Elles s'affichent sur les pages Contact, Accueil et Mentions légales.
 Textes : sources/contenu.cjs et sources/construire.cjs, puis « node construire.cjs » dans le dossier sources (Node.js requis).
 Adresse du site : constante SITE dans sources/construire.cjs, à changer avec le nom de domaine, puis relancer « node construire.cjs ».
 Sécurité : règles dans sources/construire.cjs (constante csp) ; vercel.json ajoute les en-têtes si le site est servi par Vercel.
