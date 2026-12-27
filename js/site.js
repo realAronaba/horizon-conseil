@@ -28,6 +28,16 @@ for (const b of $$('.filtres button')) b.addEventListener('click', () => {
   lignes.forEach(l => { l.hidden = !!b.dataset.f && l.dataset.p !== b.dataset.f; });
 });
 
+/* Vidéo : rien ne se charge ni ne démarre avant le clic */
+const lire = $('#lire');
+if (lire) {
+  const v = $('#video video');
+  v.controls = false; lire.hidden = false;
+  const lance = () => { if (lire.hidden) return; lire.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); };
+  lire.addEventListener('click', lance);
+  v.addEventListener('click', lance);
+}
+
 /* Menu */
 const burger = $('#burger'), menu = $('#menu');
 const ouvre = (b, v) => b.setAttribute('aria-expanded', v);
