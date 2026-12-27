@@ -55,4 +55,11 @@ const instances = [
  ['Comité de direction', 'CODIR', 'Il fixe les objectifs, valide le budget et choisit les priorités.'],
  ['Comité de pilotage', 'COPIL', 'Il suit les délais, le budget et les risques.'],
  ['Bureau des projets', 'PMO', 'Il coordonne les équipes et prépare les réunions.']];
-module.exports = { poles, besoins, formations, etapes, instances };
+/* Page « Qui sommes-nous » */
+const valeurs = [
+  ['Écouter d’abord', 'Nous partons de votre besoin, pas d’une solution toute faite.'],
+  ['Parler simplement', 'Vous comprenez ce que nous faisons, et pourquoi.'],
+  ['Tenir nos engagements', 'Nous suivons les délais, le budget et les risques avec vous.'],
+  ['Transmettre', 'À la fin, vos équipes savent continuer sans nous.'],
+];
+module.exports = { poles, besoins, formations, etapes, instances, valeurs };
