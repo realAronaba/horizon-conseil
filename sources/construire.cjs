@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const { poles, besoins, formations, etapes, instances, valeurs } = require('./contenu.cjs');
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 /* Adresse publique, à changer ici quand le domaine sera choisi */
-const SITE = 'https://realaronaba.github.io/horizon-conseil/';
+const SITE = 'https://realaronaba.github.io/horizon-impact/';
 const li = a => a.map(x => `<li>${x}</li>`).join('');
 const pil = (h, t, k = 'light') => `<a class="pill ${k}" href="${h}"><i></i>${t}</a>`;
 const photo = (n, cl = '', paresse = 1) => `<img class="photo ${cl}" src="img/${n}.jpg" alt="" width="1280" height="853"${paresse ? ' loading="lazy"' : ''}>`;
