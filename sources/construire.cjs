@@ -201,3 +201,5 @@ for (const [f, vers] of [['consulting', 'pole-numerique'], ['project', 'pole-pro
 `);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(p => p.f !== '404').map(p => `<url><loc>${SITE}${p.f === 'index' ? '' : p.f + '.html'}</loc></url>`).join('')}</urlset>\n`);
 console.log(pages.length + ' pages écrites dans ' + OUT);
+/* Cloudflare lit ses en-têtes dans _headers : mêmes règles que vercel.json */
+fs.writeFileSync(path.join(OUT, '_headers'), '/*\n' + require('../vercel.json').headers[0].headers.map(h => `  ${h.key}: ${h.value}\n`).join(''));
