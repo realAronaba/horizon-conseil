@@ -1,6 +1,6 @@
 /* Génère les pages HTML du site : node construire.cjs [dossier de sortie] */
 const fs = require('fs'), path = require('path');
-const { poles, besoins, formations, etapes, instances } = require('./contenu.cjs');
+const { poles, besoins, formations, etapes, instances, valeurs } = require('./contenu.cjs');
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 /* Adresse publique, à changer ici quand le domaine sera choisi */
 const SITE = 'https://realaronaba.github.io/horizon-conseil/';
@@ -48,7 +48,7 @@ ${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonic
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Impact, accueil" width="270" height="30"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
-      ${[...poles.map(q => [q.id, q.metier]), ['approche', 'Notre approche']].map(([f, t]) => `<a href="${f}.html"${p.f === f ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
+      ${[...poles.map(q => [q.id, q.metier]), ['approche', 'Notre approche'], ['qui-sommes-nous', 'Qui sommes-nous']].map(([f, t]) => `<a href="${f}.html"${p.f === f ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
       <a class="pill" href="contact.html">Contactez-nous</a>
     </nav>
   </div>
@@ -65,7 +65,7 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
       ${poles.map(q => `<a href="${q.id}.html" class="c${q.n}"><b>${q.nom}</b>${q.tag}</a>`).join('\n      ')}
     </div>
     <div class="legal"><span>© 2026 Horizon Impact</span>
-      <p><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></p></div>
+      <p><a href="qui-sommes-nous.html">Qui sommes-nous</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>
 <script src="js/config.js"></script>
@@ -145,6 +145,14 @@ ${q.n === 2 ? `<section class="nuit c2"><div class="wrap bloc"><h2>Qui suit votr
 page('approche', 'Notre approche | Horizon Impact', 'Fédérer, accompagner, livrer, transformer : les quatre étapes de travail d’Horizon Impact.', `
 ${tete('Notre approche', 'Fédérer, accompagner, livrer, transformer : nous travaillons en quatre étapes, avec vos équipes.', symbole())}
 <section class="wrap bloc"><ol class="detail">${etapes.map(([h, s, t, a]) => `<li><div><h2>${h}</h2><b>${s}</b></div><p>${t}</p><ul>${li(a)}</ul></li>`).join('')}</ol></section>`);
+
+page('qui-sommes-nous', 'Qui sommes-nous | Horizon Impact', 'Horizon Impact est un cabinet de conseil sénégalais qui réunit trois métiers : le numérique, le pilotage de projet et la formation.', `
+${tete('Qui sommes-nous', 'Horizon Impact est un cabinet de conseil sénégalais. Nous aidons les entreprises et les institutions à moderniser leurs outils, à réussir leurs projets et à former leurs équipes.', symbole())}
+<section class="wrap bloc pourquoi"><h2>Pourquoi Horizon Impact ?</h2>
+  <div><p>Un nouvel outil ne sert à rien si le projet prend du retard ou si les équipes ne savent pas l’utiliser.</p>
+  <p>C’est pourquoi nous réunissons trois métiers dans un seul cabinet : ${['le numérique', 'le pilotage de projet', 'la formation'].map((t, i) => `<a href="${poles[i].id}.html">${t}</a>`).join(', ').replace(/, (?!.*, )/, ' et ')}.</p></div></section>
+<section class="voile"><div class="wrap bloc"><h2>Ce qui compte pour nous</h2>
+  <ul class="valeurs">${valeurs.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ul></div></section>`);
 
 page('contact', 'Contact | Horizon Impact', 'Contactez Horizon Impact par e-mail, par téléphone ou avec le formulaire.', formulaire('h1'), { sansAppel: 1 });
 
