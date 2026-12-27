@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const { poles, besoins, formations, etapes, instances, valeurs } = require('./contenu.cjs');
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 /* Adresse publique, à changer ici quand le domaine sera choisi */
-const SITE = 'https://realaronaba.github.io/horizon-conseil/';
+const SITE = 'https://realaronaba.github.io/horizon-impact/';
 const li = a => a.map(x => `<li>${x}</li>`).join('');
 const pil = (h, t, k = 'light') => `<a class="pill ${k}" href="${h}"><i></i>${t}</a>`;
 const photo = (n, cl = '', paresse = 1) => `<img class="photo ${cl}" src="img/${n}.jpg" alt="" width="1280" height="853"${paresse ? ' loading="lazy"' : ''}>`;
@@ -22,6 +22,7 @@ const icone = k => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><g
    Un service externe (vidéo, statistiques, carte) devra être ajouté ici pour fonctionner. */
 const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests";
 
+const lien = (p, f, t) => `<a href="${f}.html"${p.f === f ? ' aria-current="page"' : ''}>${t}</a>`;
 const haut = p => `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -48,7 +49,9 @@ ${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonic
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Impact, accueil" width="270" height="30"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
-      ${[...poles.map(q => [q.id, q.metier]), ['approche', 'Notre approche'], ['qui-sommes-nous', 'Qui sommes-nous']].map(([f, t]) => `<a href="${f}.html"${p.f === f ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
+      ${lien(p, 'qui-sommes-nous', 'Qui sommes-nous')}
+      <details id="services"><summary${p.pole ? ' class="ici"' : ''}>Nos services</summary><div>${poles.map(q => lien(p, q.id, q.metier)).join('')}</div></details>
+      ${lien(p, 'approche', 'Notre approche')}
       <a class="pill" href="contact.html">Contactez-nous</a>
     </nav>
   </div>

@@ -39,12 +39,13 @@ if (lire) {
 }
 
 /* Menu */
-const burger = $('#burger'), menu = $('#menu');
+const burger = $('#burger'), menu = $('#menu'), services = $('#services');
 const ouvre = (b, v) => b.setAttribute('aria-expanded', v);
-burger.addEventListener('click', () => { const v = menu.classList.toggle('on'); ouvre(burger, v); });
-const ferme = () => { ouvre(burger, false); menu.classList.remove('on'); };
+burger.addEventListener('click', () => { const v = menu.classList.toggle('on'); ouvre(burger, v); services.open = v; });
+const ferme = () => { ouvre(burger, false); menu.classList.remove('on'); services.open = false; };
 document.addEventListener('click', e => { if (!e.target.closest('header') || e.target.closest('#menu a')) ferme(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') ferme(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const retour = services.open && services.contains(document.activeElement); ferme(); if (retour) $('summary', services).focus(); });
+services.addEventListener('focusout', e => { if (e.relatedTarget && !services.contains(e.relatedTarget) && !menu.classList.contains('on')) services.open = false; });
 
 if ($('#form')) {
 /* Formulaire : prépare un message, le site n’envoie rien lui-même */
