@@ -1,14 +1,21 @@
 /* Génère les pages HTML du site : node construire.cjs [dossier de sortie] */
 const fs = require('fs'), path = require('path');
-const { poles, besoins, formations, etapes } = require('./contenu.cjs');
+const { poles, besoins, formations, etapes, instances } = require('./contenu.cjs');
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 /* Adresse publique, à changer ici quand le domaine sera choisi */
 const SITE = 'https://realaronaba.github.io/horizon-conseil/';
 const li = a => a.map(x => `<li>${x}</li>`).join('');
-const bouton = (h, t, k = '') => `<a class="bouton ${k}" href="${h}">${t}</a>`;
-/* Symbole de la charte, tracé officiel. Fond foncé : teintes éclaircies. Page de pôle : le trait du pôle est allumé. */
-const symbole = c => `<svg class="symbole" viewBox="0 0 100 100" aria-hidden="true"><path fill="${c[0]}" d="M0 30L27 21.9V100H0Z"/><path fill="${c[1]}" d="M32 50H68V73H32Z"/><path fill="${c[2]}" d="M73 8.1L100 0V100H73Z"/></svg>`;
-const allume = { 1: ['#fff', '#7990F1', '#7990F1'], 2: ['#B5361A', '#15172B', '#B5361A'], 3: ['#6CAFA7', '#6CAFA7', '#fff'] };
+const pil = (h, t, k = 'light') => `<a class="pill ${k}" href="${h}"><i></i>${t}</a>`;
+const photo = (n, cl = '', paresse = 1) => `<img class="photo ${cl}" src="img/${n}.jpg" alt="" width="1280" height="853"${paresse ? ' loading="lazy"' : ''}>`;
+/* Symbole de la charte ; n = pôle allumé, 0 = les trois */
+const symbole = (n = 0, cl = '') => { const c = ['#6F8BFF', '#FF7A57', '#3CC4AF'].map((x, i) => !n || n === i + 1 ? x : '#363852');
+  return `<svg class="symbole ${cl}" viewBox="0 0 100 100" aria-hidden="true"><path fill="${c[0]}" d="M0 30L27 21.9V100H0Z"/><path fill="${c[1]}" d="M32 50H68V73H32Z"/><path fill="${c[2]}" d="M73 8.1L100 0V100H73Z"/></svg>`; };
+const icones = {
+  compas: '<circle cx="12" cy="5" r="2"/><path d="M11 7L6 21M13 7l5 14M8 15h8"/>', nuage: '<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500a4.300 4.300 0 0 1-.5 8.500zM12 16v-5m-2.500 2.200L12 10.700l2.500 2.500"/>',
+  ia: '<path d="M7 7h10v10H7zM10 10h4v4h-4zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>', drapeau: '<path d="M5 21V4h13l-3 4.500 3 4.500H5"/>',
+  reseau: '<path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/>', jauge: '<path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/>',
+  marches: '<path d="M3 20h18V5h-5v5h-5v5H3z"/>', ecran: '<path d="M3 4h18v12H3zM8 21h8M12 16v5"/>', pieces: '<path d="M4 4h7v7H4zM13 13h7v7h-7zM4 13h7v7H4zM16.500 4v7M13 7.500h7"/>' };
+const icone = k => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${icones[k]}</g></svg>`;
 
 /* Règles de sécurité appliquées par le navigateur : seuls les fichiers du site sont chargés,
    aucun script ni style écrit dans la page, aucun envoi de formulaire vers un serveur.
@@ -35,20 +42,21 @@ ${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonic
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
+<div class="infos"><div class="wrap"><span data-c="telephone"></span><span data-c="email"></span></div></div>
 <header id="haut">
   <div class="bar">
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Impact, accueil" width="270" height="30"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
       ${[...poles.map(q => [q.id, q.metier]), ['approche', 'Notre approche']].map(([f, t]) => `<a href="${f}.html"${p.f === f ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
-      <a class="bouton" href="contact.html">Contact</a>
+      <a class="pill" href="contact.html">Contactez-nous</a>
     </nav>
   </div>
 </header>
 <main id="contenu">
 `;
 const bas = p => `
-${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appel || 'Un projet ? Parlons-en.'}</h2><p><span data-c="telephone">[téléphone]</span><span data-c="email">[adresse e-mail]</span></p></div>${bouton('contact.html' + (p.pole ? '#' + p.f : ''), 'Contactez-nous')}</div></section>`}
+${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appel || 'Un projet ? Parlons-en.'}</h2><p>Expliquez-nous votre besoin. Nous reviendrons vers vous.</p></div>${pil('contact.html' + (p.pole ? '#' + p.f : ''), 'Contactez-nous')}</div></section>`}
 </main>
 <footer>
   <div class="wrap">
@@ -65,11 +73,11 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
 </body>
 </html>
 `;
-const tete = (h, i, q) => `<section class="tete${q ? ' p' + q.n : ''}"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>${h}</span></p><h1>${h}</h1><p>${i}</p>${q ? bouton('contact.html#' + q.id, 'Contactez-nous') : ''}</div>${q ? symbole(allume[q.n]) : ''}</div></section>`;
-const liens = l => `<ul class="besoins">${l.map(([id, , t]) => `<li><a href="contact.html#${id}">${t}</a></li>`).join('')}</ul>`;
-const listeFormations = `<ul class="formations">${formations.map(([id, h, p, t, d]) => `<li id="${id}"><div><h3>${h}</h3>${d ? `<b>${d}</b>` : ''}</div><p>${t}</p><p><b>Pour qui</b>${p}</p><a href="contact.html#${id}" aria-label="Demander le programme : ${h}">Demander le programme</a></li>`).join('')}</ul><p class="note">Microsoft 365, Teams, OneDrive, SharePoint, Planner et Loop sont des marques de Microsoft. Horizon Impact n’est pas affilié à Microsoft.</p>`;
+const tete = (h, i, sy = '') => `<section class="tete"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>${h}</span></p><h1>${h}</h1><p>${i}</p></div>${sy}</div></section>`;
+const cas = (l, seul) => l.map(([id, n, t]) => `<li class="c${n}" data-p="${n}"><a href="contact.html#${id}"><span>${seul ? '' : `<small>${poles[n - 1].metier}</small>`}<b>${t}</b></span><i></i></a></li>`).join('\n');
+const lignes = `<ul class="lignes">${formations.map(([id, h, p, t, d]) => `<li id="${id}"><div><h3>${h}</h3><small>${p}${d ? `, ${d}` : ''}</small></div><p>${t}</p><a class="lien" href="contact.html#${id}" aria-label="Demander le programme : ${h}">Demander le programme</a></li>`).join('')}</ul><p class="marques">Microsoft 365, Teams, OneDrive, SharePoint, Planner et Loop sont des marques de Microsoft. Horizon Impact n’est pas affilié à Microsoft.</p>`;
 const formulaire = (h = 'h2') => `<section id="contact"><div class="wrap">
-  <div><${h}>Contact</${h}><p>Expliquez votre besoin en quelques lignes, par e-mail ou par téléphone. Nous reviendrons vers vous.</p>
+  <div><${h}>Parlons de votre projet</${h}><p>Expliquez votre besoin en quelques lignes, par e-mail ou par téléphone. Nous reviendrons vers vous.</p>
     <dl><dt>E-mail</dt><dd data-c="email">[adresse e-mail]</dd><dt>Téléphone</dt><dd data-c="telephone">[téléphone]</dd></dl></div>
   <form id="form" novalidate>
     <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" maxlength="100" placeholder="Prénom et nom" required></label>
@@ -77,41 +85,60 @@ const formulaire = (h = 'h2') => `<section id="contact"><div class="wrap">
     <label for="f-mail">Votre e-mail<input id="f-mail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="prenom.nom@organisation.sn" required></label>
     <label for="f-pole">Votre demande concerne<select id="f-pole" name="pole"><option>Je ne sais pas encore</option>${poles.map(q => `<option>${q.metier}</option>`).join('')}</select></label>
     <label class="large" for="f-msg">Votre message<textarea id="f-msg" name="message" rows="5" maxlength="2000" placeholder="Expliquez votre besoin en quelques lignes" required></textarea></label>
-    <div class="large acts"><button class="bouton" type="submit">Préparer mon message</button><button id="copier" class="lien" type="button" hidden>Copier le message</button></div>
+    <div class="large acts"><button class="pill light" type="submit"><i></i>Préparer mon message</button><button id="copier" class="lien" type="button" hidden>Copier le message</button></div>
     <p class="large note">Votre messagerie s’ouvrira avec le message rédigé. Il ne vous restera qu’à l’envoyer. N’y mettez ni mot de passe ni donnée bancaire. <a href="mentions-legales.html#donnees">Vos données</a></p>
     <p id="etat" class="large" role="status"></p>
   </form>
 </div></section>
-<script id="sujets" type="application/json">${JSON.stringify(Object.fromEntries([...poles.map(q => [q.id, [q.metier, '']]), ...besoins.map(([i, n, t]) => [i, [poles[n - 1].metier, t]]), ...formations.map(([i, h]) => [i, ['Formation', 'Formation : ' + h]])]))}</script>`;
+<script id="sujets" type="application/json">${JSON.stringify(Object.fromEntries([...poles.map(q => [q.id, [q.metier, '']]), ['projet-ia', ['Numérique', 'Un projet d’intelligence artificielle']], ...besoins.map(([i, n, t]) => [i, [poles[n - 1].metier, t]]), ...formations.map(([i, h]) => [i, ['Formation', 'Formation : ' + h]])]))}</script>`;
 
 const pages = [];
 const page = (f, titre, desc, corps, plus = {}) => pages.push({ f, titre, desc, corps, ...plus });
 
 page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'Horizon Impact est un cabinet de conseil en numérique, pilotage de projet et formation.', `
 <section class="tete accueil"><div class="wrap"><div>
-    <p class="slogan">Bâtir aujourd’hui les organisations de demain</p>
-    <h1>Conseil en numérique, pilotage de projet et formation</h1>
-    <p>Nous aidons les entreprises et les institutions à moderniser leurs outils, à réussir leurs projets et à former leurs équipes.</p>
-    <div class="acts">${bouton('contact.html', 'Contactez-nous')}<a class="lien" href="#services">Voir nos services</a></div>
-  </div>${symbole(['#6F8BFF', '#FF7A57', '#3CC4AF'])}</div></section>
-<section id="services" class="wrap bloc"><h2>Nos services</h2>
-  <div class="trois">${poles.map(q => `<article class="service c${q.n}"><h3><a href="${q.id}.html">${q.metier}</a></h3><p>${q.court}</p><ul>${li(q.resume)}</ul><a class="lien" href="${q.id}.html" aria-label="En savoir plus : ${q.metier}">En savoir plus</a></article>`).join('')}</div></section>
-<section id="besoins" class="voile"><div class="wrap bloc"><h2>Vous cherchez à…</h2><p class="chapo">Cliquez sur votre besoin pour nous écrire.</p>
-  <div class="trois">${poles.map(q => `<div class="c${q.n}"><h3>${q.metier}</h3>${liens(besoins.filter(b => b[1] === q.n))}</div>`).join('')}</div></div></section>
-<section id="approche" class="wrap bloc"><h2>Notre approche</h2><p class="chapo">Quatre étapes, avec vos équipes.</p>
-  <ol class="etapes">${etapes.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
-  <p class="suite"><a class="lien" href="approche.html">En savoir plus sur notre approche</a></p></section>
-<section id="formations" class="wrap bloc colle c3"><h2>Nos formations</h2>${listeFormations}</section>`);
+    <h1>Bâtir aujourd’hui les organisations de&nbsp;demain.</h1>
+    <p><strong>Cabinet de conseil en numérique, pilotage de projet et formation.</strong> Nous aidons les entreprises et les institutions à moderniser leurs outils, à réussir leurs projets et à former leurs équipes.</p>
+    <div class="acts">${pil('#expertises', 'Voir nos expertises')}<a class="lien" href="#contact">Parler de votre projet</a></div>
+  </div>${symbole(0)}</div></section>
+<nav id="reperes" aria-label="Sections de la page"><div class="wrap"><a href="#expertises">Nos expertises</a><a href="#besoins">Vos besoins</a><a href="#ia">Focus IA</a><a href="#approche">Notre approche</a><a href="#formations">Formations</a><a href="#contact">Contact</a></div></nav>
+<section id="expertises" class="wrap bloc">
+  <h2>Un cabinet, trois métiers.</h2>
+  <p class="chapo">Chaque pôle peut intervenir seul ou avec les deux autres.</p>
+  <div class="cartes">${poles.map(q => `
+    <article class="c${q.n}">${photo(q.id)}
+      <div><p class="tag">${q.tag}</p><h3><a href="${q.id}.html">${q.metier}</a></h3><p>${q.court}</p><ul>${li(q.resume)}</ul><a class="lien" href="${q.id}.html" aria-label="En savoir plus : ${q.metier}">En savoir plus</a></div></article>`).join('')}
+  </div>
+</section>
+<section id="besoins" class="voile"><div class="wrap bloc">
+  <div class="rang"><div><h2>Vos besoins</h2><p class="chapo">Choisissez votre besoin pour nous écrire.</p></div>
+  <div class="filtres" role="group" aria-label="Filtrer par métier"><button type="button" aria-pressed="true" data-f="">Tous</button>${poles.map(q => `<button type="button" aria-pressed="false" data-f="${q.n}">${q.metier}</button>`).join('')}</div></div>
+  <ul class="cas">${cas([0, 4, 8, 1, 5, 9, 2, 6, 10, 3, 7, 11].map(i => besoins[i]))}</ul>
+  <p class="suite"><button id="tout" class="lien" type="button" hidden>Voir les ${besoins.length} besoins</button></p>
+</div></section>
+<section id="ia" class="focus">${photo('focus')}<div><h2>L’intelligence artificielle, utile à vos équipes</h2>
+  <p>Choisir un outil ne suffit pas. Il faut savoir à quoi il sert, organiser le travail et former les équipes. Nos trois pôles vous aident à chaque étape.</p>
+  ${pil('contact.html#projet-ia', 'Parler de votre projet IA')}</div></section>
+<section id="approche" class="wrap bloc">
+  <h2>Notre approche</h2><p class="chapo">Quatre étapes, avec vos équipes.</p>
+  <ol class="etapes quatre">${etapes.map(([h, a, t]) => `<li><h3>${h}</h3><b>${a}</b><p>${t}</p></li>`).join('')}</ol>
+  <p class="suite"><a class="lien" href="approche.html">Voir notre approche en détail</a></p>
+</section>
+<section id="formations" class="wrap bloc colle c3"><h2>Nos formations</h2>${lignes}</section>
+${formulaire()}`, { sansAppel: 1 });
 
 for (const q of poles) page(q.id, `${q.metier} | Horizon Impact`, q.intro, `
-${tete(q.titre, q.intro, q)}
-<section class="wrap bloc c${q.n}">${q.services ? `<h2>Nos services</h2>
-  <div class="trois">${q.services.map(([h, t, a]) => `<article class="service"><h3>${h}</h3><p>${t}</p><ul>${li(a)}</ul></article>`).join('')}</div>` : `<h2>Nos formations</h2>${listeFormations}`}</section>
-<section class="voile c${q.n}"><div class="wrap bloc"><h2>Vous cherchez à…</h2><p class="chapo">Cliquez sur votre besoin pour nous écrire.</p>${liens(besoins.filter(b => b[1] === q.n))}</div></section>`, { pole: q.nom, appel: q.appel });
+<section class="tete pole c${q.n}"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>${q.metier}</span></p><h1>${q.titre}</h1><p>${q.intro}</p>
+  <div class="acts">${pil('contact.html#' + q.id, 'Contactez-nous')}<a class="lien" href="#domaines">${q.services ? 'Voir nos services' : 'Voir nos formations'}</a></div></div></div>${photo(q.id, '', 0)}</section>
+<section id="domaines" class="wrap bloc c${q.n}">${q.services ? `<h2>Nos services</h2>
+  <div class="trois">${q.services.map(([h, t, a], i) => `<article class="fiche">${icone(q.icones[i])}<h3>${h}</h3><p>${t}</p><ul>${li(a)}</ul></article>`).join('')}</div>` : `<h2>Nos formations</h2>${lignes}`}</section>
+${q.n === 2 ? `<section class="nuit c2"><div class="wrap bloc"><h2>Qui suit votre projet ?</h2><p class="chapo">Trois groupes, chacun avec un rôle clair.</p>
+  <div class="trois">${instances.map(([a, h, t]) => `<article class="simple"><small>${a}</small><h3>${h}</h3><p>${t}</p></article>`).join('')}</div></div></section>` : ''}
+<section class="voile c${q.n}"><div class="wrap bloc"><h2>Vos besoins</h2><p class="chapo">Choisissez votre besoin pour nous écrire.</p><ul class="cas">${cas(besoins.filter(b => b[1] === q.n), 1)}</ul></div></section>`, { pole: q.nom, appel: q.appel });
 
 page('approche', 'Notre approche | Horizon Impact', 'Fédérer, accompagner, livrer, transformer : les quatre étapes de travail d’Horizon Impact.', `
-${tete('Notre approche', 'Nous travaillons en quatre étapes, avec vos équipes.')}
-<section class="wrap bloc"><ol class="detail">${etapes.map(([h, t, a]) => `<li><h2>${h}</h2><p>${t}</p><ul>${li(a)}</ul></li>`).join('')}</ol></section>`);
+${tete('Notre approche', 'Fédérer, accompagner, livrer, transformer : nous travaillons en quatre étapes, avec vos équipes.', symbole())}
+<section class="wrap bloc"><ol class="detail">${etapes.map(([h, s, t, a]) => `<li><div><h2>${h}</h2><b>${s}</b></div><p>${t}</p><ul>${li(a)}</ul></li>`).join('')}</ol></section>`);
 
 page('contact', 'Contact | Horizon Impact', 'Contactez Horizon Impact par e-mail, par téléphone ou avec le formulaire.', formulaire('h1'), { sansAppel: 1 });
 
@@ -122,10 +149,12 @@ ${tete('Mentions légales', 'Éditeur du site et traitement de vos données.')}
 <div data-si hidden><h2>Hébergeur</h2><p><span data-c="hebergeur"></span></p></div>
 <h2 id="donnees">Vos données</h2><p>Ce site ne dépose pas de cookie et ne mesure pas l’audience. Le formulaire prépare un message dans votre propre messagerie : le site n’enregistre rien. Le cabinet reçoit seulement ce que vous choisissez de lui envoyer.</p>
 <p>Votre nom, votre organisation, votre e-mail et votre message servent uniquement à répondre à votre demande.<span data-si hidden> Ils sont conservés <span data-c="conservation"></span>.</span></p>
-<p>Vous pouvez demander à consulter, corriger ou supprimer ces informations, ou vous opposer à leur utilisation, en écrivant à l’adresse ci-dessus. Le traitement des données personnelles est encadré au Sénégal par la loi n° 2008-12 du 25 janvier 2008, sous le contrôle de la Commission de protection des données personnelles (CDP).</p></section>`, { sansAppel: 1 });
+<p>Vous pouvez demander à consulter, corriger ou supprimer ces informations, ou vous opposer à leur utilisation, en écrivant à l’adresse ci-dessus. Le traitement des données personnelles est encadré au Sénégal par la loi n° 2008-12 du 25 janvier 2008, sous le contrôle de la Commission de protection des données personnelles (CDP).</p>
+<h2 id="photos">Crédits photo</h2><p>Les photos illustrent nos métiers. Les personnes visibles ne font pas partie du cabinet.</p>
+<p>Pilotage de projet, formation et intelligence artificielle : WOCinTech Chat, licence <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, photos recadrées (<a href="https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_165_(25388903254).jpg" rel="noopener">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_61_(25926639341).jpg" rel="noopener">2</a>, <a href="https://commons.wikimedia.org/wiki/File:Wocintech_stock_-_112_(25677238242).jpg" rel="noopener">3</a>). Numérique : Derrick Coetzee, <a href="https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg" rel="noopener">domaine public (CC0)</a>.</p></section>`, { sansAppel: 1 });
 
 page('404', 'Page introuvable | Horizon Impact', 'Cette page n’existe pas.', `
-${tete('Page introuvable', 'Le lien est peut-être ancien ou incomplet.')}<section class="wrap bloc">${bouton('index.html', 'Retour à l’accueil')}</section>`, { sansAppel: 1 });
+${tete('Page introuvable', 'Le lien est peut-être ancien ou incomplet.')}<section class="wrap bloc">${pil('index.html', 'Retour à l’accueil', '')}</section>`, { sansAppel: 1 });
 
 for (const p of pages) fs.writeFileSync(path.join(OUT, p.f + '.html'), (haut(p) + p.corps.trim() + bas(p)).replace(/ ([:?;!])(?=[ <])/g, '\u00a0$1'));
 /* Anciennes adresses des pôles : renvoi vers les nouvelles pages */

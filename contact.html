@@ -18,19 +18,20 @@
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
+<div class="infos"><div class="wrap"><span data-c="telephone"></span><span data-c="email"></span></div></div>
 <header id="haut">
   <div class="bar">
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Impact, accueil" width="270" height="30"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
       <a href="pole-numerique.html">Numérique</a><a href="pole-projets.html">Pilotage de projet</a><a href="pole-formation.html">Formation</a><a href="approche.html">Notre approche</a>
-      <a class="bouton" href="contact.html">Contact</a>
+      <a class="pill" href="contact.html">Contactez-nous</a>
     </nav>
   </div>
 </header>
 <main id="contenu">
 <section id="contact"><div class="wrap">
-  <div><h1>Contact</h1><p>Expliquez votre besoin en quelques lignes, par e-mail ou par téléphone. Nous reviendrons vers vous.</p>
+  <div><h1>Parlons de votre projet</h1><p>Expliquez votre besoin en quelques lignes, par e-mail ou par téléphone. Nous reviendrons vers vous.</p>
     <dl><dt>E-mail</dt><dd data-c="email">[adresse e-mail]</dd><dt>Téléphone</dt><dd data-c="telephone">[téléphone]</dd></dl></div>
   <form id="form" novalidate>
     <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" maxlength="100" placeholder="Prénom et nom" required></label>
@@ -38,12 +39,12 @@
     <label for="f-mail">Votre e-mail<input id="f-mail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="prenom.nom@organisation.sn" required></label>
     <label for="f-pole">Votre demande concerne<select id="f-pole" name="pole"><option>Je ne sais pas encore</option><option>Numérique</option><option>Pilotage de projet</option><option>Formation</option></select></label>
     <label class="large" for="f-msg">Votre message<textarea id="f-msg" name="message" rows="5" maxlength="2000" placeholder="Expliquez votre besoin en quelques lignes" required></textarea></label>
-    <div class="large acts"><button class="bouton" type="submit">Préparer mon message</button><button id="copier" class="lien" type="button" hidden>Copier le message</button></div>
+    <div class="large acts"><button class="pill light" type="submit"><i></i>Préparer mon message</button><button id="copier" class="lien" type="button" hidden>Copier le message</button></div>
     <p class="large note">Votre messagerie s’ouvrira avec le message rédigé. Il ne vous restera qu’à l’envoyer. N’y mettez ni mot de passe ni donnée bancaire. <a href="mentions-legales.html#donnees">Vos données</a></p>
     <p id="etat" class="large" role="status"></p>
   </form>
 </div></section>
-<script id="sujets" type="application/json">{"pole-numerique":["Numérique",""],"pole-projets":["Pilotage de projet",""],"pole-formation":["Formation",""],"si-sans-plan":["Numérique","Mettre de l’ordre dans nos outils informatiques"],"cloud":["Numérique","Passer au Cloud"],"automatiser":["Numérique","Automatiser des tâches répétitives"],"outils-isoles":["Numérique","Relier nos outils entre eux"],"programme-retard":["Pilotage de projet","Remettre sur les rails un projet en retard"],"comites":["Pilotage de projet","Rendre nos comités de pilotage plus utiles"],"pmo":["Pilotage de projet","Créer un bureau des projets (PMO)"],"budgets-risques":["Pilotage de projet","Mieux suivre le budget et les risques"],"m365":["Formation","Mieux utiliser Microsoft 365"],"methode":["Formation","Donner une méthode commune à nos chefs de projet"],"dirigeants-ia":["Formation","Faire découvrir l’IA à nos dirigeants"],"qualite":["Formation","Améliorer la qualité de notre travail"],"formation-m365":["Formation","Formation : Microsoft 365"],"formation-projet":["Formation","Formation : Gestion de projet"],"formation-agile":["Formation","Formation : Méthodes Agiles"],"formation-lean":["Formation","Formation : Lean Six Sigma et qualité"],"formation-ia":["Formation","Formation : Outils numériques et IA"],"formation-mesure":["Formation","Formation : Formation sur mesure"]}</script>
+<script id="sujets" type="application/json">{"pole-numerique":["Numérique",""],"pole-projets":["Pilotage de projet",""],"pole-formation":["Formation",""],"projet-ia":["Numérique","Un projet d’intelligence artificielle"],"si-sans-plan":["Numérique","Mettre de l’ordre dans nos outils informatiques"],"cloud":["Numérique","Passer au Cloud"],"automatiser":["Numérique","Automatiser des tâches répétitives"],"outils-isoles":["Numérique","Relier nos outils entre eux"],"programme-retard":["Pilotage de projet","Remettre sur les rails un projet en retard"],"comites":["Pilotage de projet","Rendre nos comités de pilotage plus utiles"],"pmo":["Pilotage de projet","Créer un bureau des projets (PMO)"],"budgets-risques":["Pilotage de projet","Mieux suivre le budget et les risques"],"m365":["Formation","Mieux utiliser Microsoft 365"],"methode":["Formation","Donner une méthode commune à nos chefs de projet"],"dirigeants-ia":["Formation","Faire découvrir l’IA à nos dirigeants"],"qualite":["Formation","Améliorer la qualité de notre travail"],"formation-m365":["Formation","Formation : Microsoft 365"],"formation-projet":["Formation","Formation : Gestion de projet"],"formation-agile":["Formation","Formation : Méthodes Agiles"],"formation-lean":["Formation","Formation : Lean Six Sigma et qualité"],"formation-ia":["Formation","Formation : Outils numériques et IA"],"formation-mesure":["Formation","Formation : Formation sur mesure"]}</script>
 
 </main>
 <footer>

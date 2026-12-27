@@ -5,7 +5,8 @@ const poles = [
   tag: 'Transformation numérique &amp; IA',
   court: 'Nous vous aidons à choisir, moderniser et relier vos outils informatiques.',
   resume: ['Plan informatique (schéma directeur)', 'Cloud et infrastructures', 'Intelligence artificielle et automatisation'],
-  titre: 'Numérique', intro: 'Nous vous aidons à moderniser votre informatique : choisir les bons outils, passer au Cloud, utiliser l’intelligence artificielle et gagner du temps.',
+  titre: 'Moderniser votre informatique', intro: 'Nous vous aidons à choisir les bons outils, à passer au Cloud et à utiliser l’intelligence artificielle pour gagner du temps.',
+  icones: ['compas', 'nuage', 'ia'],
   services: [
    ['Plan informatique (schéma directeur)', 'Nous faisons le point sur vos outils actuels et nous préparons avec vous un plan clair pour les prochaines années.', ['État des lieux de vos applications', 'Choix des priorités', 'Budget et calendrier']],
    ['Cloud et infrastructures', 'Nous préparons le passage au Cloud, en totalité ou en partie, et nous le réalisons par étapes.', ['Étude de votre installation actuelle', 'Plan de migration', 'Processus de travail plus simples']],
@@ -15,7 +16,8 @@ const poles = [
   tag: 'Pilotage stratégique &amp; PMO',
   court: 'Nous dirigeons vos projets et suivons les délais, le budget et les risques.',
   resume: ['Direction de projet et de programme', 'Bureau des projets (PMO) et comités', 'Suivi des délais, du budget et des risques'],
-  titre: 'Pilotage de projet', intro: 'Nous dirigeons vos projets du début à la fin, ou nous aidons vos équipes à mieux les suivre : délais, budget, risques et décisions.',
+  titre: 'Réussir vos projets, dans les délais et le budget', intro: 'Nous dirigeons vos projets du début à la fin, ou nous aidons vos équipes à mieux les suivre : délais, budget, risques et décisions.',
+  icones: ['drapeau', 'reseau', 'jauge'],
   services: [
    ['Direction de projet et de programme', 'Nous prenons en charge votre projet, de la préparation à la mise en service.', ['Objectifs et périmètre', 'Coordination des équipes et des fournisseurs', 'Tests, mise en service et clôture']],
    ['Bureau des projets (PMO) et comités', 'Nous mettons en place l’équipe et les réunions qui suivent vos projets et préparent les décisions.', ['Mise en place du PMO', 'Comités de pilotage (COPIL) et de direction (CODIR)', 'Modèles de documents communs']],
@@ -25,7 +27,7 @@ const poles = [
   tag: 'Formation &amp; montée en compétences',
   court: 'Nous formons vos équipes et vos dirigeants, à partir de votre travail réel.',
   resume: ['Gestion de projet, Agile et qualité', 'Microsoft 365 et outils numériques', 'Intelligence artificielle'],
-  titre: 'Formation', intro: 'Nous formons vos équipes, vos chefs de projet et vos dirigeants. Les exercices partent de votre travail de tous les jours.',
+  titre: 'Former vos équipes et vos dirigeants', intro: 'Nous formons vos équipes, vos chefs de projet et vos dirigeants. Les exercices partent de votre travail de tous les jours.',
   appel: 'Une équipe à former ? Parlons-en.' }];
 /* Adresse du lien, pôle, besoin */
 const besoins = [
@@ -44,8 +46,13 @@ const formations = [
  ['formation-ia', 'Outils numériques et IA', 'Équipes et dirigeants', 'Comprendre l’intelligence artificielle, bien formuler ses demandes, vérifier les réponses et protéger ses données.'],
  ['formation-mesure', 'Formation sur mesure', 'Groupes de votre organisation', 'Le contenu, la durée et les exercices sont choisis avec vous.']];
 const etapes = [
- ['Fédérer', 'Nous écoutons la direction et les équipes, puis nous fixons ensemble les objectifs.', ['Entretiens et état des lieux', 'Objectifs et priorités', 'Plan d’action validé avec vous']],
- ['Accompagner', 'Nous travaillons à côté de vos équipes à chaque étape.', ['Réunions et comités préparés', 'Appui aux chefs de projet', 'Information des équipes concernées']],
- ['Livrer', 'Nous réalisons ce qui est prévu, en suivant les délais, le budget et les risques.', ['Suivi des travaux et des fournisseurs', 'Points réguliers avec vous', 'Tests et mise en service']],
- ['Transformer', 'Nous formons vos équipes pour qu’elles continuent sans nous.', ['Formation des utilisateurs', 'Documents et modèles remis', 'Appui aux référents internes']]];
-module.exports = { poles, besoins, formations, etapes };
+ ['Fédérer', 'Se mettre d’accord sur les objectifs', 'Nous écoutons la direction et les équipes, puis nous fixons ensemble les objectifs.', ['Entretiens et état des lieux', 'Objectifs et priorités', 'Plan d’action validé avec vous']],
+ ['Accompagner', 'Avancer avec vos équipes', 'Nous travaillons à côté de vos équipes à chaque étape.', ['Réunions et comités préparés', 'Appui aux chefs de projet', 'Information des équipes concernées']],
+ ['Livrer', 'Respecter les délais et le budget', 'Nous réalisons ce qui est prévu, en suivant les délais, le budget et les risques.', ['Suivi des travaux et des fournisseurs', 'Points réguliers avec vous', 'Tests et mise en service']],
+ ['Transformer', 'Rendre vos équipes autonomes', 'Nous formons vos équipes pour qu’elles continuent sans nous.', ['Formation des utilisateurs', 'Documents et modèles remis', 'Appui aux référents internes']]];
+/* Les trois groupes qui suivent un projet */
+const instances = [
+ ['Comité de direction', 'CODIR', 'Il fixe les objectifs, valide le budget et choisit les priorités.'],
+ ['Comité de pilotage', 'COPIL', 'Il suit les délais, le budget et les risques.'],
+ ['Bureau des projets', 'PMO', 'Il coordonne les équipes et prépare les réunions.']];
+module.exports = { poles, besoins, formations, etapes, instances };

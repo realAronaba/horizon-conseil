@@ -15,6 +15,19 @@ for (const e of $$('[data-c]')) {
   }
 }
 
+/* Filtre des besoins : six besoins d’abord, les autres à la demande */
+const tout = $('#tout'), lignes = $$('#besoins [data-p]');
+if (tout) {
+  tout.hidden = false;
+  lignes.slice(6).forEach(l => { l.hidden = true; });
+  tout.addEventListener('click', () => { tout.hidden = true; lignes.forEach(l => { l.hidden = false; }); $('a', lignes[6]).focus(); });
+}
+for (const b of $$('.filtres button')) b.addEventListener('click', () => {
+  $$('.filtres button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  tout.hidden = true;
+  lignes.forEach(l => { l.hidden = !!b.dataset.f && l.dataset.p !== b.dataset.f; });
+});
+
 /* Menu */
 const burger = $('#burger'), menu = $('#menu');
 const ouvre = (b, v) => b.setAttribute('aria-expanded', v);
@@ -28,12 +41,11 @@ if ($('#form')) {
 const form = $('#form'), etat = $('#etat'), copier = $('#copier'), msg = $('#f-msg');
 /* Le lien suivi (contact.html#sujet) choisit le pôle et amorce le message */
 const sujets = JSON.parse($('#sujets').textContent);
-const remplit = t => { if (!msg.value.trim() || msg.value === msg.dataset.auto) msg.value = msg.dataset.auto = t; };
 const amorce = () => {
   const k = location.hash.slice(1); if (!Object.prototype.hasOwnProperty.call(sujets, k)) return;
   const v = sujets[k];
   $('#f-pole').value = v[0];
-  if (v[1]) remplit(v[1] + '.\n');
+  if (v[1] && (!msg.value.trim() || msg.value === msg.dataset.auto)) msg.value = msg.dataset.auto = v[1] + '.\n';
 };
 amorce(); addEventListener('hashchange', amorce);
 let texte = '';
