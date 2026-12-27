@@ -48,7 +48,7 @@ ${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonic
 <div class="infos"><div class="wrap"><span data-c="telephone"></span><span data-c="email"></span></div></div>
 <header id="haut">
   <div class="bar">
-    <a class="logo" href="index.html"><img src="${version('img/logo.svg')}" alt="Horizon Impact, accueil" width="177" height="53"></a>
+    <a class="logo" href="index.html"><img src="${version('img/logo.svg')}" alt="Horizon Impact, accueil" width="177" height="52"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
       ${lien(p, 'qui-sommes-nous', 'Qui sommes-nous')}
@@ -66,7 +66,7 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
 <footer>
   <div class="wrap">
     <div class="pied">
-      <a href="index.html"><img src="${version('img/logo-fond-fonce.svg')}" alt="Horizon Impact. Stratégie, Transformation, Compétences" width="230" height="91"></a>
+      <a href="index.html"><img src="${version('img/logo-fond-fonce.svg')}" alt="Horizon Impact. Stratégie, Transformation, Compétences" width="230" height="89"></a>
       ${poles.map(q => `<a href="${q.id}.html" class="c${q.n}"><b>${q.nom}</b>${q.tag}</a>`).join('\n      ')}
     </div>
     <div class="legal"><span>© 2026 Horizon Impact</span>
@@ -118,7 +118,7 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
 <section id="video" class="nuit"><div class="wrap bloc">
   <div><h2>Horizon Impact en vidéo</h2>
   <p class="chapo">Les problèmes que rencontrent les entreprises, et comment nos trois métiers y répondent.</p></div>
-  <div class="ecran"><video controls playsinline preload="none" poster="img/video.jpg" width="1280" height="720" aria-label="Vidéo de présentation d’Horizon Impact"><source src="video/horizon-impact.mp4" type="video/mp4"><a href="video/horizon-impact.mp4">Ouvrir la vidéo</a></video>
+  <div class="ecran"><video controls playsinline preload="none" poster="img/video.jpg" width="1280" height="720" aria-label="Vidéo de présentation d’Horizon Impact"><source src="${version('video/horizon-impact.mp4')}" type="video/mp4"><a href="video/horizon-impact.mp4">Ouvrir la vidéo</a></video>
   <button id="lire" class="pill light" type="button" hidden><i></i>Voir la vidéo</button></div>
 </div></section>
 <section id="besoins" class="voile"><div class="wrap bloc">
