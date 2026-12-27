@@ -116,7 +116,7 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
   <ul class="cas">${cas([0, 4, 8, 1, 5, 9, 2, 6, 10, 3, 7, 11].map(i => besoins[i]))}</ul>
   <p class="suite"><button id="tout" class="lien" type="button" hidden>Voir les ${besoins.length} besoins</button></p>
 </div></section>
-<section id="ia" class="focus"><img class="photo" src="img/ia.jpg" alt="Une consultante et un robot étudient ensemble un graphique à l’écran." width="1280" height="720" loading="lazy"><div><h2>L’intelligence artificielle, utile à vos équipes</h2>
+<section id="ia" class="focus"><img class="photo" src="img/ia-equipe.jpg" alt="Trois collègues discutent autour d’un ordinateur où un assistant IA est ouvert." width="1280" height="720" loading="lazy"><div><h2>L’intelligence artificielle, utile à vos équipes</h2>
   <p>Choisir un outil ne suffit pas. Il faut savoir à quoi il sert, organiser le travail et former les équipes. Nos trois pôles vous aident à chaque étape.</p>
   ${pil('contact.html#projet-ia', 'Parler de votre projet IA')}</div></section>
 <section id="approche" class="wrap bloc">
