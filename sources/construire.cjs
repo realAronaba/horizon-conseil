@@ -20,7 +20,7 @@ const icone = k => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><g
 /* Règles de sécurité appliquées par le navigateur : seuls les fichiers du site sont chargés,
    aucun script ni style écrit dans la page, aucun envoi de formulaire vers un serveur.
    Un service externe (vidéo, statistiques, carte) devra être ajouté ici pour fonctionner. */
-const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests";
+const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests";
 
 const haut = p => `<!DOCTYPE html>
 <html lang="fr">
@@ -101,7 +101,7 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
     <p><strong>Cabinet de conseil en numérique, pilotage de projet et formation.</strong> Nous aidons les entreprises et les institutions à moderniser leurs outils, à réussir leurs projets et à former leurs équipes.</p>
     <div class="acts">${pil('#expertises', 'Voir nos expertises')}<a class="lien" href="#contact">Parler de votre projet</a></div>
   </div>${symbole(0)}</div></section>
-<nav id="reperes" aria-label="Sections de la page"><div class="wrap"><a href="#expertises">Nos expertises</a><a href="#besoins">Vos besoins</a><a href="#ia">Focus IA</a><a href="#approche">Notre approche</a><a href="#formations">Formations</a><a href="#contact">Contact</a></div></nav>
+<nav id="reperes" aria-label="Sections de la page"><div class="wrap"><a href="#expertises">Nos expertises</a><a href="#video">En vidéo</a><a href="#besoins">Vos besoins</a><a href="#ia">Focus IA</a><a href="#approche">Notre approche</a><a href="#formations">Formations</a><a href="#contact">Contact</a></div></nav>
 <section id="expertises" class="wrap bloc">
   <h2>Un cabinet, trois métiers.</h2>
   <p class="chapo">Chaque pôle peut intervenir seul ou avec les deux autres.</p>
@@ -110,6 +110,13 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
       <div><p class="tag">${q.tag}</p><h3><a href="${q.id}.html">${q.metier}</a></h3><p>${q.court}</p><ul>${li(q.resume)}</ul><a class="lien" href="${q.id}.html" aria-label="En savoir plus : ${q.metier}">En savoir plus</a></div></article>`).join('')}
   </div>
 </section>
+<section id="video" class="nuit"><div class="wrap bloc">
+  <div><h2>Horizon Impact en vidéo</h2>
+  <p class="chapo">Les problèmes que rencontrent les entreprises, et comment nos trois métiers y répondent.</p>
+  <p class="note">1 min 20, avec musique. Le texte s’affiche à l’écran.</p></div>
+  <div class="ecran"><video controls playsinline preload="none" poster="img/video.jpg" width="1280" height="720" aria-label="Vidéo de présentation d’Horizon Impact"><source src="video/horizon-impact.mp4" type="video/mp4"><a href="video/horizon-impact.mp4">Ouvrir la vidéo</a></video>
+  <button id="lire" class="pill light" type="button" hidden><i></i>Voir la vidéo</button></div>
+</div></section>
 <section id="besoins" class="voile"><div class="wrap bloc">
   <div class="rang"><div><h2>Vos besoins</h2><p class="chapo">Choisissez votre besoin pour nous écrire.</p></div>
   <div class="filtres" role="group" aria-label="Filtrer par métier"><button type="button" aria-pressed="true" data-f="">Tous</button>${poles.map(q => `<button type="button" aria-pressed="false" data-f="${q.n}">${q.metier}</button>`).join('')}</div></div>
