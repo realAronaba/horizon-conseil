@@ -38,9 +38,9 @@ const haut = p => `<!DOCTYPE html>
 <meta name="theme-color" content="#15172B">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${p.titre}"><meta property="og:description" content="${p.desc}">
-<meta property="og:url" content="${SITE}${p.f === 'index' ? '' : p.f + '.html'}"><meta property="og:image" content="${SITE}img/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Horizon Impact. Conseil en numérique, pilotage de projet et formation."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="${SITE}${p.f === 'index' ? '' : p.f + '.html'}"><meta property="og:image" content="${SITE}${version('img/partage.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Horizon Impact. Conseil en numérique, pilotage de projet et formation."><meta name="twitter:card" content="summary_large_image">
 ${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${p.f === 'index' ? '' : p.f + '.html'}">`}
-<link rel="icon" href="img/icone-32px.png" sizes="32x32"><link rel="apple-touch-icon" href="img/icone-180px.png">
+<link rel="icon" href="${version('img/icone-32px.png')}" sizes="32x32"><link rel="apple-touch-icon" href="${version('img/icone-180px.png')}">
 <link rel="stylesheet" href="${version('css/style.css')}">
 </head>
 <body>
@@ -48,7 +48,7 @@ ${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonic
 <div class="infos"><div class="wrap"><span data-c="telephone"></span><span data-c="email"></span></div></div>
 <header id="haut">
   <div class="bar">
-    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Horizon Impact, accueil" width="270" height="30"></a>
+    <a class="logo" href="index.html"><img src="${version('img/logo.svg')}" alt="Horizon Impact, accueil" width="177" height="53"></a>
     <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
       ${lien(p, 'qui-sommes-nous', 'Qui sommes-nous')}
@@ -66,7 +66,7 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
 <footer>
   <div class="wrap">
     <div class="pied">
-      <a href="index.html"><img src="img/logo-fond-fonce.svg" alt="Horizon Impact. Stratégie, Transformation, Compétences" width="210" height="99"></a>
+      <a href="index.html"><img src="${version('img/logo-fond-fonce.svg')}" alt="Horizon Impact. Stratégie, Transformation, Compétences" width="230" height="91"></a>
       ${poles.map(q => `<a href="${q.id}.html" class="c${q.n}"><b>${q.nom}</b>${q.tag}</a>`).join('\n      ')}
     </div>
     <div class="legal"><span>© 2026 Horizon Impact</span>
