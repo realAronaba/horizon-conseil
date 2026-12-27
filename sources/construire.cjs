@@ -116,7 +116,7 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
   <ul class="cas">${cas([0, 4, 8, 1, 5, 9, 2, 6, 10, 3, 7, 11].map(i => besoins[i]))}</ul>
   <p class="suite"><button id="tout" class="lien" type="button" hidden>Voir les ${besoins.length} besoins</button></p>
 </div></section>
-<section id="ia" class="focus">${photo('focus')}<div><h2>L’intelligence artificielle, utile à vos équipes</h2>
+<section id="ia" class="focus"><img class="photo" src="img/ia.jpg" alt="Une consultante et un robot étudient ensemble un graphique à l’écran." width="1280" height="720" loading="lazy"><div><h2>L’intelligence artificielle, utile à vos équipes</h2>
   <p>Choisir un outil ne suffit pas. Il faut savoir à quoi il sert, organiser le travail et former les équipes. Nos trois pôles vous aident à chaque étape.</p>
   ${pil('contact.html#projet-ia', 'Parler de votre projet IA')}</div></section>
 <section id="approche" class="wrap bloc">
@@ -151,7 +151,7 @@ ${tete('Mentions légales', 'Éditeur du site et traitement de vos données.')}
 <p>Votre nom, votre organisation, votre e-mail et votre message servent uniquement à répondre à votre demande.<span data-si hidden> Ils sont conservés <span data-c="conservation"></span>.</span></p>
 <p>Vous pouvez demander à consulter, corriger ou supprimer ces informations, ou vous opposer à leur utilisation, en écrivant à l’adresse ci-dessus. Le traitement des données personnelles est encadré au Sénégal par la loi n° 2008-12 du 25 janvier 2008, sous le contrôle de la Commission de protection des données personnelles (CDP).</p>
 <h2 id="photos">Crédits photo</h2><p>Les photos illustrent nos métiers. Les personnes visibles ne font pas partie du cabinet.</p>
-<p>Pilotage de projet, formation et intelligence artificielle : WOCinTech Chat, licence <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, photos recadrées (<a href="https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_165_(25388903254).jpg" rel="noopener">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_61_(25926639341).jpg" rel="noopener">2</a>, <a href="https://commons.wikimedia.org/wiki/File:Wocintech_stock_-_112_(25677238242).jpg" rel="noopener">3</a>). Numérique : Derrick Coetzee, <a href="https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg" rel="noopener">domaine public (CC0)</a>.</p></section>`, { sansAppel: 1 });
+<p>Pilotage de projet et formation : WOCinTech Chat, licence <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, photos recadrées (<a href="https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_165_(25388903254).jpg" rel="noopener">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_61_(25926639341).jpg" rel="noopener">2</a>). Numérique : Derrick Coetzee, <a href="https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg" rel="noopener">domaine public (CC0)</a>. Intelligence artificielle : image créée avec une IA.</p></section>`, { sansAppel: 1 });
 
 page('404', 'Page introuvable | Horizon Impact', 'Cette page n’existe pas.', `
 ${tete('Page introuvable', 'Le lien est peut-être ancien ou incomplet.')}<section class="wrap bloc">${pil('index.html', 'Retour à l’accueil', '')}</section>`, { sansAppel: 1 });
