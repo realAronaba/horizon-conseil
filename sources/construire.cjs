@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const { poles, besoins, formations, etapes, instances, valeurs } = require('./contenu.cjs');
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 /* Adresse publique, à changer ici quand le domaine sera choisi */
-const SITE = 'https://horizon-impact.arona-ba-sn.workers.dev/';
+const SITE = 'https://horizon-impact.com/';
 /* Empreinte du contenu dans l'adresse : après une mise à jour, le navigateur ne réutilise pas l'ancien fichier */
 const version = f => `${f}?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', f))).digest('hex').slice(0, 8)}`;
 const li = a => a.map(x => `<li>${x}</li>`).join('');

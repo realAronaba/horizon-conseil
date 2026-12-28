@@ -10,6 +10,7 @@
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/video/*"]
+    // Le programme voit les pages (renvoi de www) et les vidéos ; le reste est servi directement
+    "run_worker_first": ["/*", "!/css/*", "!/js/*", "!/img/*", "!/fonts/*"]
   }
 }
