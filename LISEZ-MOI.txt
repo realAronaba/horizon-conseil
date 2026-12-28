@@ -4,6 +4,7 @@ Voir le site : double-cliquer sur index.html. Aucune installation ni connexion I
 Coordonnées et mentions légales : js/config.js. Elles s'affichent sur les pages Contact, Accueil et Mentions légales.
 Textes : sources/contenu.cjs et sources/construire.cjs, puis « node construire.cjs » dans le dossier sources (Node.js requis).
 Adresse du site : constante SITE dans sources/construire.cjs, à changer avec le nom de domaine, puis relancer « node construire.cjs ».
-Sécurité : règles dans sources/construire.cjs (constante csp) ; vercel.json ajoute les en-têtes si le site est servi par Vercel.
+Sécurité : règles dans sources/construire.cjs (constante csp) ; vercel.json contient les en-têtes ; la construction les recopie dans _headers pour Cloudflare.
+Cloudflare : wrangler.jsonc (réglages), .assetsignore (fichiers non publiés), cloudflare/worker.js (vidéo lisible sur iPhone).
 Mise en ligne : déposer le contenu du dossier, sauf « sources » et ce fichier, à la racine de l'hébergement.
 Formulaire : il ouvre la messagerie du visiteur avec le message rempli ; c'est le visiteur qui l'envoie.
