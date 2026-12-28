@@ -106,7 +106,6 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
 <section class="tete accueil"><div class="wrap"><div>
     <p class="metier">Cabinet de conseil et de formation&nbsp;:<br>IA, transformation numérique, pilotage de projet</p>
     <h1>Bâtir aujourd’hui les organisations de&nbsp;demain.</h1>
-    <p>Nous aidons les entreprises et les institutions à moderniser leurs outils, à réussir leurs projets et à former leurs équipes.</p>
     <div class="acts">${pil('#expertises', 'Voir nos expertises')}<a class="lien" href="#contact">Parler de votre projet</a></div>
     <a class="une" href="pole-formation.html#ia-dirigeants"><span><b>Dirigeants :</b> une journée pour décider avec l’IA</span><i></i></a>
   </div>${symbole(0)}</div></section>
