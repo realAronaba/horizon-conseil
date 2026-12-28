@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const { poles, besoins, formations, etapes, instances, valeurs } = require('./contenu.cjs');
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 /* Adresse publique, à changer ici quand le domaine sera choisi */
-const SITE = 'https://realaronaba.github.io/horizon-impact/';
+const SITE = 'https://horizon-impact.arona-ba-sn.workers.dev/';
 /* Empreinte du contenu dans l'adresse : après une mise à jour, le navigateur ne réutilise pas l'ancien fichier */
 const version = f => `${f}?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', f))).digest('hex').slice(0, 8)}`;
 const li = a => a.map(x => `<li>${x}</li>`).join('');
@@ -42,8 +42,8 @@ const haut = p => `<!DOCTYPE html>
 <meta name="theme-color" content="#15172B">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${p.titre}"><meta property="og:description" content="${p.desc}">
-<meta property="og:url" content="${SITE}${p.f === 'index' ? '' : p.f + '.html'}"><meta property="og:image" content="${SITE}${version('img/partage.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Horizon Impact. Conseil en numérique, pilotage de projet et formation."><meta name="twitter:card" content="summary_large_image">
-${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${p.f === 'index' ? '' : p.f + '.html'}">`}
+<meta property="og:url" content="${SITE}${p.f === 'index' ? '' : p.f}"><meta property="og:image" content="${SITE}${version('img/partage.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Horizon Impact. Conseil en numérique, pilotage de projet et formation."><meta name="twitter:card" content="summary_large_image">
+${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${p.f === 'index' ? '' : p.f}">`}
 <link rel="icon" href="${version('img/icone-32px.png')}" sizes="32x32"><link rel="apple-touch-icon" href="${version('img/icone-180px.png')}">
 <link rel="stylesheet" href="${version('css/style.css')}">
 </head>
@@ -199,7 +199,7 @@ for (const [f, vers] of [['consulting', 'pole-numerique'], ['project', 'pole-pro
 <meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${vers}.html"></head>
 <body><p>Cette page a changé d’adresse : <a href="${vers}.html">ouvrir la nouvelle page</a>.</p></body></html>
 `);
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(p => p.f !== '404').map(p => `<url><loc>${SITE}${p.f === 'index' ? '' : p.f + '.html'}</loc></url>`).join('')}</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(p => p.f !== '404').map(p => `<url><loc>${SITE}${p.f === 'index' ? '' : p.f}</loc></url>`).join('')}</urlset>\n`);
 console.log(pages.length + ' pages écrites dans ' + OUT);
 /* Cloudflare lit ses en-têtes dans _headers : mêmes règles que vercel.json */
 fs.writeFileSync(path.join(OUT, '_headers'), '/*\n' + require('../vercel.json').headers[0].headers.map(h => `  ${h.key}: ${h.value}\n`).join(''));
