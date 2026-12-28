@@ -110,8 +110,8 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
   </div>${symbole(0)}</div></section>
 <nav id="reperes" aria-label="Sections de la page"><div class="wrap"><a href="#expertises">Nos expertises</a><a href="#video">En vidéo</a><a href="#besoins">Vos besoins</a><a href="#ia">Focus IA</a><a href="#approche">Notre approche</a><a href="#formations">Formations</a><a href="#contact">Contact</a></div></nav>
 <section id="expertises" class="wrap bloc">
-  <h2>Un cabinet, trois métiers.</h2>
-  <p class="chapo">Chaque pôle peut intervenir seul ou avec les deux autres.</p>
+  <h2>Vos métiers changent. Prenez de l’avance.</h2>
+  <p class="chapo">Numérique, projets, formation : nos expertises réunies pour préparer votre entreprise à demain.</p>
   <div class="cartes">${poles.map(q => `
     <article class="c${q.n}">${photo(q.id)}
       <div><p class="tag">${q.tag}</p><h3><a href="${q.id}.html">${q.metier}</a></h3><p>${q.court}</p><ul>${li(q.resume)}</ul><a class="lien" href="${q.id}.html" aria-label="En savoir plus : ${q.metier}">En savoir plus</a></div></article>`).join('')}
@@ -119,7 +119,7 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
 </section>
 <section id="video" class="nuit film"><div class="wrap bloc">
   <div><h2>Horizon Impact en vidéo</h2>
-  <p class="chapo">Les problèmes que rencontrent les entreprises, et comment nos trois métiers y répondent.</p></div>
+  <p class="chapo">Les problèmes que rencontrent les entreprises, et comment nos expertises y répondent.</p></div>
   ${film('horizon-impact', 'video', 'Vidéo de présentation d’Horizon Impact')}
 </div></section>
 <section id="besoins" class="voile"><div class="wrap bloc">
@@ -129,7 +129,7 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
   <p class="suite"><button id="tout" class="lien" type="button" hidden>Voir les ${besoins.length} besoins</button></p>
 </div></section>
 <section id="ia" class="focus"><img class="photo" src="img/ia-duo.jpg" alt="Une jeune femme montre un assistant IA à son collègue sur une tablette ; tous deux sourient." width="1280" height="720" loading="lazy"><div><h2>L’intelligence artificielle, utile à vos équipes</h2>
-  <p>Choisir un outil ne suffit pas. Il faut savoir à quoi il sert, organiser le travail et former les équipes. Nos trois pôles vous aident à chaque étape.</p>
+  <p>Choisir un outil ne suffit pas. Il faut savoir à quoi il sert, organiser le travail et former les équipes. Nos pôles vous aident à chaque étape.</p>
   <div class="acts">${pil('contact.html#projet-ia', 'Parler de votre projet IA')}<a class="lien" href="pole-formation.html#ia-dirigeants">Voir la formation pour les dirigeants</a></div></div></section>
 <section id="approche" class="wrap bloc">
   <h2>Notre approche</h2><p class="chapo">Quatre étapes, avec vos équipes.</p>
@@ -166,11 +166,11 @@ page('approche', 'Notre approche | Horizon Impact', 'Fédérer, accompagner, liv
 ${tete('Notre approche', 'Fédérer, accompagner, livrer, transformer : nous travaillons en quatre étapes, avec vos équipes.', symbole())}
 <section class="wrap bloc"><ol class="detail">${etapes.map(([h, s, t, a]) => `<li><div><h2>${h}</h2><b>${s}</b></div><p>${t}</p><ul>${li(a)}</ul></li>`).join('')}</ol></section>`);
 
-page('qui-sommes-nous', 'Qui sommes-nous | Horizon Impact', 'Horizon Impact est un cabinet de conseil sénégalais qui réunit trois métiers : le numérique, le pilotage de projet et la formation.', `
+page('qui-sommes-nous', 'Qui sommes-nous | Horizon Impact', 'Horizon Impact est un cabinet de conseil sénégalais qui réunit plusieurs expertises : le numérique, le pilotage de projet et la formation.', `
 ${tete('Qui sommes-nous', 'Horizon Impact est un cabinet de conseil sénégalais. Nous aidons les entreprises et les institutions à moderniser leurs outils, à réussir leurs projets et à former leurs équipes.', symbole())}
 <section class="wrap bloc pourquoi"><h2>Pourquoi Horizon Impact ?</h2>
   <div><p>Un nouvel outil ne sert à rien si le projet prend du retard ou si les équipes ne savent pas l’utiliser.</p>
-  <p>C’est pourquoi nous réunissons trois métiers dans un seul cabinet : ${['le numérique', 'le pilotage de projet', 'la formation'].map((t, i) => `<a href="${poles[i].id}.html">${t}</a>`).join(', ').replace(/, (?!.*, )/, ' et ')}.</p></div></section>
+  <p>C’est pourquoi nous réunissons plusieurs expertises dans un seul cabinet : ${['le numérique', 'le pilotage de projet', 'la formation'].map((t, i) => `<a href="${poles[i].id}.html">${t}</a>`).join(', ').replace(/, (?!.*, )/, ' et ')}.</p></div></section>
 <section class="voile"><div class="wrap bloc"><h2>Ce qui compte pour nous</h2>
   <ul class="valeurs">${valeurs.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ul></div></section>`);
 
