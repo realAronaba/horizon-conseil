@@ -4,6 +4,8 @@
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-17",
   "observability": { "enabled": true },
+  // Une seule adresse publique : horizon-impact.com ; ce domaine est relié dans le tableau de bord Cloudflare
+  "workers_dev": false,
   // Bloc exigé par Cloudflare pour construire l'aperçu de chaque demande de fusion
   "previews": {},
   "assets": {
