@@ -102,12 +102,13 @@ const formulaire = (h = 'h2') => `<section id="contact"><div class="wrap">
 const pages = [];
 const page = (f, titre, desc, corps, plus = {}) => pages.push({ f, titre, desc, corps, ...plus });
 
-page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'Horizon Impact est un cabinet de conseil en transformation numérique, pilotage de projet et formation.', `
+page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'Horizon Impact est un cabinet de conseil en IA, transformation numérique, pilotage de projet et formation.', `
 <section class="tete accueil"><div class="wrap"><div>
-    <p class="metier">Cabinet de conseil en transformation numérique, pilotage de projet et formation</p>
+    <p class="metier">Cabinet de conseil en IA, transformation numérique, pilotage de projet et formation</p>
     <h1>Bâtir aujourd’hui les organisations de&nbsp;demain.</h1>
     <p>Nous aidons les entreprises et les institutions à moderniser leurs outils, à réussir leurs projets et à former leurs équipes.</p>
     <div class="acts">${pil('#expertises', 'Voir nos expertises')}<a class="lien" href="#contact">Parler de votre projet</a></div>
+    <a class="une" href="pole-formation.html#ia-dirigeants"><span><b>Dirigeants :</b> une journée pour décider avec l’IA</span><i></i></a>
   </div>${symbole(0)}</div></section>
 <nav id="reperes" aria-label="Sections de la page"><div class="wrap"><a href="#expertises">Nos expertises</a><a href="#video">En vidéo</a><a href="#besoins">Vos besoins</a><a href="#ia">Focus IA</a><a href="#approche">Notre approche</a><a href="#formations">Formations</a><a href="#contact">Contact</a></div></nav>
 <section id="expertises" class="wrap bloc">
