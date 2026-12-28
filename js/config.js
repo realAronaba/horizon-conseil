@@ -1,7 +1,7 @@
 /* Informations à compléter avant la mise en ligne.
    Laisser '' tant que l’information manque : le site masque alors la ligne concernée. */
 window.HORIZON = Object.freeze({
-  email: 'horizon.sn@outlook.com',
+  email: 'contact@horizon-impact.com',
   telephone: '+221 71 031 33 88',
   adresse: '',      // siège
   capital: '',      // montant, sans « FCFA »
