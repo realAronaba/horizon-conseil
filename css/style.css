@@ -40,11 +40,14 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 1px 0 #DDE0
 .tete h1+p{font-size:19px;line-height:1.55;color:#D9DCEB;max-width:38em;margin-top:22px}.tete .acts{margin-top:30px}
 .fil{font-size:15px;margin-bottom:22px;color:#D9DCEB}.fil a{text-underline-offset:4px}.fil span{color:var(--n)}
 .symbole{display:block;width:clamp(200px,24.5vw,320px);height:auto;margin-right:clamp(0px,1.8vw,24px)}
-/* Accueil : les traits du H s’écartent, la barre va de l’un à l’autre, puis tout se rejoint */
-.accueil .symbole{overflow:visible}.accueil .symbole path{animation:gauche 9s ease-in-out infinite}.accueil .symbole path:nth-child(2){animation-name:barre}.accueil .symbole path:nth-child(3){animation-name:droite}
-@keyframes gauche{0%,8%,84%,100%{transform:none}28%,64%{transform:translateX(-8px)}}
-@keyframes droite{0%,8%,84%,100%{transform:none}28%,64%{transform:translateX(8px)}}
-@keyframes barre{0%,8%,84%,100%{transform:none}28%,34%{transform:translateX(-8px)}58%,64%{transform:translateX(8px)}}
+/* Accueil : le H en relief tourne sur lui-même, avec un arrêt de face ; --e = épaisseur */
+.anneau{--e:clamp(26px,3.4vw,44px);width:clamp(200px,24.5vw,320px);aspect-ratio:1;margin-right:clamp(0px,1.8vw,24px);perspective:1200px}
+.anneau>div{position:relative;height:100%;transform-style:preserve-3d;transform-origin:50% 50% calc(var(--e)/-2);animation:tour 11s ease-in-out infinite}
+.anneau .symbole{position:absolute;inset:0;width:100%;height:100%;margin:0}.anneau .symbole+.symbole{transform:translateZ(calc(var(--e)*-1))}
+.anneau b{position:absolute;bottom:0;width:var(--e);transform-origin:0 50%;transform:rotateY(90deg)}.anneau b:nth-of-type(3),.anneau b:nth-of-type(4){bottom:27%}
+.anneau b:nth-of-type(1){left:0%;top:30%;background:#1F46E8}.anneau b:nth-of-type(2){left:27%;top:21.9%;background:#1F46E8}.anneau b:nth-of-type(3){left:32%;top:50%;background:#C5391A}.anneau b:nth-of-type(4){left:68%;top:50%;background:#C5391A}.anneau b:nth-of-type(5){left:73%;top:8.1%;background:#0A7A6C}.anneau b:nth-of-type(6){left:100%;top:0%;background:#0A7A6C}
+.anneau s{position:absolute;left:0;top:30%;width:28.2%;height:var(--e);background:#1F46E8;transform-origin:0 0;transform:rotateZ(-16.7deg) rotateX(-90deg)}.anneau s+s{left:73%;top:8.1%;background:#0A7A6C}
+@keyframes tour{0%,10%{transform:rotateY(0)}70%,100%{transform:rotateY(360deg)}}
 
 #reperes{box-shadow:0 1px 0 #DDE0EC}#reperes .wrap{display:flex;justify-content:space-between;gap:26px;overflow-x:auto;scrollbar-width:none}
 #reperes a{flex:none;padding:17px 0 15px;font-size:15px;color:var(--doux);text-decoration:none;border-bottom:2px solid transparent}#reperes a:hover{color:var(--cobalt);border-color:var(--cobalt)}
@@ -130,7 +133,7 @@ footer{background:var(--encre);color:#fff;padding:48px 0 40px}
 @media(max-width:860px){.lire{bottom:5%}.film .wrap{grid-template-columns:1fr}.film .ecran{margin-inline:calc(-1*clamp(18px,4vw,51px))}.focus{grid-template-columns:1fr}.focus .photo{min-height:0;aspect-ratio:16/10;height:auto}.focus>div{padding:40px clamp(18px,4vw,51px) 48px}.pole .wrap{grid-template-columns:1fr;min-height:0}.pole .wrap>div{padding-block:44px 36px}.pole>.photo{position:static;width:100%;height:auto;aspect-ratio:16/9;border:0;border-top:8px solid var(--c)}}
 @media(max-width:520px){.valeurs{grid-template-columns:1fr}.legal p{display:flex;flex-wrap:wrap;gap:8px 22px}.legal a+a{margin-left:0}}
 @media(max-width:640px){.infos .wrap{justify-content:space-between;font-size:14px}
- .tete .wrap,form,.pied{grid-template-columns:1fr}.tete .symbole{width:170px;margin-top:12px}.logo img{width:150px}.fiche,.etapes li{padding:26px 24px}
+ .tete .wrap,form,.pied{grid-template-columns:1fr}.tete .symbole{width:170px;margin-top:12px}.anneau{width:170px;margin:12px 0 0 10px}.anneau .symbole{width:100%;margin:0}.logo img{width:150px}.fiche,.etapes li{padding:26px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{#burger,form{display:none}header{position:static}}

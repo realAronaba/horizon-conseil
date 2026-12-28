@@ -12,6 +12,8 @@ const photo = (n, cl = '', paresse = 1) => `<img class="photo ${cl}" src="${vers
 /* Symbole de la charte ; n = pôle allumé, 0 = les trois */
 const symbole = (n = 0, cl = '') => { const c = ['#6F8BFF', '#FF7A57', '#3CC4AF'].map((x, i) => !n || n === i + 1 ? x : '#363852');
   return `<svg class="symbole ${cl}" viewBox="0 0 100 100" aria-hidden="true"><path fill="${c[0]}" d="M0 30L27 21.9V100H0Z"/><path fill="${c[1]}" d="M32 50H68V73H32Z"/><path fill="${c[2]}" d="M73 8.1L100 0V100H73Z"/></svg>`; };
+/* Accueil : le H en relief ; deux faces, les six côtés et les deux dessus des traits, placés en CSS */
+const anneau = () => `<div class="anneau" aria-hidden="true"><div>${symbole()}${symbole()}${'<b></b>'.repeat(6)}<s></s><s></s></div></div>`;
 const film = (n, affiche, titre, cl = '') => `<div class="ecran ${cl}"><video controls playsinline preload="none" poster="${version(`img/${affiche}.jpg`)}" width="1280" height="720" aria-label="${titre}"><source src="${version(`video/${n}.mp4`)}" type="video/mp4"><a href="video/${n}.mp4">Ouvrir la vidéo</a></video>
   <button class="pill light lire" type="button" hidden><i></i>Voir la vidéo</button></div>`;
 const icones = {
@@ -108,7 +110,7 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
     <h1>Bâtir aujourd’hui les organisations de&nbsp;demain.</h1>
     <div class="acts">${pil('#expertises', 'Voir nos expertises')}<a class="lien" href="#contact">Parler de votre projet</a></div>
     <a class="une" href="pole-formation.html#ia-dirigeants"><span><b>Dirigeants :</b> une journée pour décider avec l’IA</span><i></i></a>
-  </div>${symbole(0)}</div></section>
+  </div>${anneau()}</div></section>
 <nav id="reperes" aria-label="Sections de la page"><div class="wrap"><a href="#expertises">Nos expertises</a><a href="#video">En vidéo</a><a href="#besoins">Vos besoins</a><a href="#ia">Focus IA</a><a href="#approche">Notre approche</a><a href="#formations">Formations</a><a href="#contact">Contact</a></div></nav>
 <section id="expertises" class="wrap bloc">
   <h2>Vos métiers changent. Prenez de l’avance.</h2>
