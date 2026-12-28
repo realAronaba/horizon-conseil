@@ -1,9 +1,18 @@
 /* Cloudflare envoie les fichiers d'un seul bloc ; Safari (iPhone, Mac) refuse alors la vidéo.
-   Ce programme ne traite que /video/* (voir wrangler.jsonc) et répond aux demandes par morceaux. */
+   Ce programme répond aux demandes par morceaux pour /video/*, et renvoie www et http vers https://horizon-impact.com/. */
 export default {
   async fetch(requete, env) {
+    const adresse = new URL(requete.url);
+    const www = adresse.hostname.startsWith('www.');
+    if (www || (adresse.protocol === 'http:' && adresse.hostname === 'horizon-impact.com')) {
+      if (www) adresse.hostname = adresse.hostname.slice(4);
+      adresse.protocol = 'https:';
+      adresse.port = '';
+      return Response.redirect(adresse.href, 301);
+    }
+
     const reponse = await env.ASSETS.fetch(requete);
-    if (reponse.status !== 200) return reponse;
+    if (reponse.status !== 200 || !adresse.pathname.startsWith('/video/')) return reponse;
     const entetes = new Headers(reponse.headers);
     entetes.set('Accept-Ranges', 'bytes');
 
