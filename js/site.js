@@ -35,6 +35,8 @@ for (const ecran of $$('.ecran')) {
   const lance = () => { if (lire.hidden) return; lire.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); };
   lire.addEventListener('click', lance);
   v.addEventListener('click', lance);
+  /* Une seule vidéo à la fois */
+  v.addEventListener('play', () => $$('.ecran video').forEach(x => { if (x !== v) x.pause(); }));
 }
 
 /* Menu */

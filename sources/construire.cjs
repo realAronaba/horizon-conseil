@@ -139,17 +139,24 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
 <section id="formations" class="wrap bloc colle c3"><h2>Nos formations</h2>${lignes}</section>
 ${formulaire()}`, { sansAppel: 1 });
 
+const videosFormation = [
+  ['ia-dirigeants', 'nuit', 'light', 'L’IA pour les dirigeants', 'Une journée avec votre équipe de direction pour comprendre, choisir et décider. Une demi-journée de suivi est comprise.',
+    ['trois usages de l’IA choisis pour votre entreprise', 'une page de règles à donner à vos salariés', 'un plan de 90 jours'], 'dirigeants-ia'],
+  ['microsoft-365', 'voile', '', 'Mieux collaborer avec Microsoft 365', 'Deux jours de pratique avec vos équipes sur Teams, OneDrive, SharePoint, Planner et Loop.',
+    ['un espace de travail complet, prêt à servir', 'une charte d’équipe d’une page', 'un guide des bons réflexes pour les cinq outils'], 'formation-m365']
+].map(([id, fond, bouton, h, t, a, sujet]) => `<section id="${id}" class="${fond} film c3"><div class="wrap bloc">
+  <div><h2>${h}</h2>
+  <p class="chapo">${t}</p>
+  <p>Vous repartez avec :</p><ul>${li(a)}</ul>
+  ${pil('contact.html#' + sujet, 'Parler de cette formation', bouton)}</div>
+  ${film(id, 'video-' + id, 'Vidéo de la formation ' + h, 'droite')}
+</div></section>
+`).join('');
+
 for (const q of poles) page(q.id, `${q.metier} | Horizon Impact`, q.intro, `
 <section class="tete pole c${q.n}"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>${q.metier}</span></p><h1>${q.titre}</h1><p>${q.intro}</p>
   <div class="acts">${pil('contact.html#' + q.id, 'Contactez-nous')}<a class="lien" href="#domaines">${q.services ? 'Voir nos services' : 'Voir nos formations'}</a></div></div></div>${photo(q.id, '', 0)}</section>
-${q.n === 3 ? `<section id="ia-dirigeants" class="nuit film c3"><div class="wrap bloc">
-  <div><h2>L’IA pour les dirigeants</h2>
-  <p class="chapo">Une journée avec votre équipe de direction pour comprendre, choisir et décider. Une demi-journée de suivi est comprise.</p>
-  <p>Vous repartez avec :</p><ul>${li(['trois usages de l’IA choisis pour votre entreprise', 'une page de règles à donner à vos salariés', 'un plan de 90 jours'])}</ul>
-  ${pil('contact.html#dirigeants-ia', 'Parler de cette formation')}</div>
-  ${film('ia-dirigeants', 'video-ia-dirigeants', 'Vidéo de la formation L’IA pour les dirigeants', 'droite')}
-</div></section>
-` : ''}<section id="domaines" class="wrap bloc c${q.n}">${q.services ? `<h2>Nos services</h2>
+${q.n === 3 ? videosFormation : ''}<section id="domaines" class="wrap bloc c${q.n}">${q.services ? `<h2>Nos services</h2>
   <div class="trois">${q.services.map(([h, t, a], i) => `<article class="fiche">${icone(q.icones[i])}<h3>${h}</h3><p>${t}</p><ul>${li(a)}</ul></article>`).join('')}</div>` : `<h2>Nos formations</h2>${lignes}`}</section>
 ${q.n === 2 ? `<section class="nuit c2"><div class="wrap bloc"><h2>Qui suit votre projet ?</h2><p class="chapo">Trois groupes, chacun avec un rôle clair.</p>
   <div class="trois">${instances.map(([a, h, t]) => `<article class="simple"><small>${a}</small><h3>${h}</h3><p>${t}</p></article>`).join('')}</div></div></section>` : ''}
