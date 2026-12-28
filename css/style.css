@@ -40,6 +40,11 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 1px 0 #DDE0
 .tete h1+p{font-size:19px;line-height:1.55;color:#D9DCEB;max-width:38em;margin-top:22px}.tete .acts{margin-top:30px}
 .fil{font-size:15px;margin-bottom:22px;color:#D9DCEB}.fil a{text-underline-offset:4px}.fil span{color:var(--n)}
 .symbole{display:block;width:clamp(200px,24.5vw,320px);height:auto;margin-right:clamp(0px,1.8vw,24px)}
+/* Accueil : les traits du H s’écartent, la barre va de l’un à l’autre, puis tout se rejoint */
+.accueil .symbole{overflow:visible}.accueil .symbole path{animation:gauche 9s ease-in-out infinite}.accueil .symbole path:nth-child(2){animation-name:barre}.accueil .symbole path:nth-child(3){animation-name:droite}
+@keyframes gauche{0%,8%,84%,100%{transform:none}28%,64%{transform:translateX(-8px)}}
+@keyframes droite{0%,8%,84%,100%{transform:none}28%,64%{transform:translateX(8px)}}
+@keyframes barre{0%,8%,84%,100%{transform:none}28%,34%{transform:translateX(-8px)}58%,64%{transform:translateX(8px)}}
 
 #reperes{box-shadow:0 1px 0 #DDE0EC}#reperes .wrap{display:flex;justify-content:space-between;gap:26px;overflow-x:auto;scrollbar-width:none}
 #reperes a{flex:none;padding:17px 0 15px;font-size:15px;color:var(--doux);text-decoration:none;border-bottom:2px solid transparent}#reperes a:hover{color:var(--cobalt);border-color:var(--cobalt)}
