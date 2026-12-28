@@ -1,10 +1,11 @@
 /* Cloudflare envoie les fichiers d'un seul bloc ; Safari (iPhone, Mac) refuse alors la vidéo.
-   Ce programme répond aux demandes par morceaux pour /video/*, et renvoie www vers l'adresse sans www. */
+   Ce programme répond aux demandes par morceaux pour /video/*, et renvoie www et http vers https://horizon-impact.com/. */
 export default {
   async fetch(requete, env) {
     const adresse = new URL(requete.url);
-    if (adresse.hostname.startsWith('www.')) {
-      adresse.hostname = adresse.hostname.slice(4);
+    const www = adresse.hostname.startsWith('www.');
+    if (www || (adresse.protocol === 'http:' && adresse.hostname === 'horizon-impact.com')) {
+      if (www) adresse.hostname = adresse.hostname.slice(4);
       adresse.protocol = 'https:';
       adresse.port = '';
       return Response.redirect(adresse.href, 301);
