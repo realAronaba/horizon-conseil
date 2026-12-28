@@ -29,9 +29,8 @@ for (const b of $$('.filtres button')) b.addEventListener('click', () => {
 });
 
 /* Vidéo : rien ne se charge ni ne démarre avant le clic */
-const lire = $('#lire');
-if (lire) {
-  const v = $('#video video');
+for (const ecran of $$('.ecran')) {
+  const v = $('video', ecran), lire = $('.lire', ecran);
   v.controls = false; lire.hidden = false;
   const lance = () => { if (lire.hidden) return; lire.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); };
   lire.addEventListener('click', lance);
