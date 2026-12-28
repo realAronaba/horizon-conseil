@@ -12,6 +12,8 @@ const photo = (n, cl = '', paresse = 1) => `<img class="photo ${cl}" src="${vers
 /* Symbole de la charte ; n = pôle allumé, 0 = les trois */
 const symbole = (n = 0, cl = '') => { const c = ['#6F8BFF', '#FF7A57', '#3CC4AF'].map((x, i) => !n || n === i + 1 ? x : '#363852');
   return `<svg class="symbole ${cl}" viewBox="0 0 100 100" aria-hidden="true"><path fill="${c[0]}" d="M0 30L27 21.9V100H0Z"/><path fill="${c[1]}" d="M32 50H68V73H32Z"/><path fill="${c[2]}" d="M73 8.1L100 0V100H73Z"/></svg>`; };
+const film = (n, affiche, titre, cl = '') => `<div class="ecran ${cl}"><video controls playsinline preload="none" poster="${version(`img/${affiche}.jpg`)}" width="1280" height="720" aria-label="${titre}"><source src="${version(`video/${n}.mp4`)}" type="video/mp4"><a href="video/${n}.mp4">Ouvrir la vidéo</a></video>
+  <button class="pill light lire" type="button" hidden><i></i>Voir la vidéo</button></div>`;
 const icones = {
   compas: '<circle cx="12" cy="5" r="2"/><path d="M11 7L6 21M13 7l5 14M8 15h8"/>', nuage: '<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500a4.300 4.300 0 0 1-.5 8.500zM12 16v-5m-2.500 2.200L12 10.700l2.500 2.500"/>',
   ia: '<path d="M7 7h10v10H7zM10 10h4v4h-4zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>', drapeau: '<path d="M5 21V4h13l-3 4.500 3 4.500H5"/>',
@@ -115,11 +117,10 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
       <div><p class="tag">${q.tag}</p><h3><a href="${q.id}.html">${q.metier}</a></h3><p>${q.court}</p><ul>${li(q.resume)}</ul><a class="lien" href="${q.id}.html" aria-label="En savoir plus : ${q.metier}">En savoir plus</a></div></article>`).join('')}
   </div>
 </section>
-<section id="video" class="nuit"><div class="wrap bloc">
+<section id="video" class="nuit film"><div class="wrap bloc">
   <div><h2>Horizon Impact en vidéo</h2>
   <p class="chapo">Les problèmes que rencontrent les entreprises, et comment nos trois métiers y répondent.</p></div>
-  <div class="ecran"><video controls playsinline preload="none" poster="img/video.jpg" width="1280" height="720" aria-label="Vidéo de présentation d’Horizon Impact"><source src="${version('video/horizon-impact.mp4')}" type="video/mp4"><a href="video/horizon-impact.mp4">Ouvrir la vidéo</a></video>
-  <button id="lire" class="pill light" type="button" hidden><i></i>Voir la vidéo</button></div>
+  ${film('horizon-impact', 'video', 'Vidéo de présentation d’Horizon Impact')}
 </div></section>
 <section id="besoins" class="voile"><div class="wrap bloc">
   <div class="rang"><div><h2>Vos besoins</h2><p class="chapo">Choisissez votre besoin pour nous écrire.</p></div>
@@ -129,7 +130,7 @@ page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'H
 </div></section>
 <section id="ia" class="focus"><img class="photo" src="img/ia-duo.jpg" alt="Une jeune femme montre un assistant IA à son collègue sur une tablette ; tous deux sourient." width="1280" height="720" loading="lazy"><div><h2>L’intelligence artificielle, utile à vos équipes</h2>
   <p>Choisir un outil ne suffit pas. Il faut savoir à quoi il sert, organiser le travail et former les équipes. Nos trois pôles vous aident à chaque étape.</p>
-  ${pil('contact.html#projet-ia', 'Parler de votre projet IA')}</div></section>
+  <div class="acts">${pil('contact.html#projet-ia', 'Parler de votre projet IA')}<a class="lien" href="pole-formation.html#ia-dirigeants">Voir la formation pour les dirigeants</a></div></div></section>
 <section id="approche" class="wrap bloc">
   <h2>Notre approche</h2><p class="chapo">Quatre étapes, avec vos équipes.</p>
   <ol class="etapes quatre">${etapes.map(([h, a, t]) => `<li><h3>${h}</h3><b>${a}</b><p>${t}</p></li>`).join('')}</ol>
@@ -141,7 +142,14 @@ ${formulaire()}`, { sansAppel: 1 });
 for (const q of poles) page(q.id, `${q.metier} | Horizon Impact`, q.intro, `
 <section class="tete pole c${q.n}"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>${q.metier}</span></p><h1>${q.titre}</h1><p>${q.intro}</p>
   <div class="acts">${pil('contact.html#' + q.id, 'Contactez-nous')}<a class="lien" href="#domaines">${q.services ? 'Voir nos services' : 'Voir nos formations'}</a></div></div></div>${photo(q.id, '', 0)}</section>
-<section id="domaines" class="wrap bloc c${q.n}">${q.services ? `<h2>Nos services</h2>
+${q.n === 3 ? `<section id="ia-dirigeants" class="nuit film c3"><div class="wrap bloc">
+  <div><h2>L’IA pour les dirigeants</h2>
+  <p class="chapo">Une journée avec votre équipe de direction pour comprendre, choisir et décider. Une demi-journée de suivi est comprise.</p>
+  <p>Vous repartez avec :</p><ul>${li(['trois usages de l’IA choisis pour votre entreprise', 'une page de règles à donner à vos salariés', 'un plan de 90 jours'])}</ul>
+  ${pil('contact.html#dirigeants-ia', 'Parler de cette formation')}</div>
+  ${film('ia-dirigeants', 'video-ia-dirigeants', 'Vidéo de la formation L’IA pour les dirigeants', 'droite')}
+</div></section>
+` : ''}<section id="domaines" class="wrap bloc c${q.n}">${q.services ? `<h2>Nos services</h2>
   <div class="trois">${q.services.map(([h, t, a], i) => `<article class="fiche">${icone(q.icones[i])}<h3>${h}</h3><p>${t}</p><ul>${li(a)}</ul></article>`).join('')}</div>` : `<h2>Nos formations</h2>${lignes}`}</section>
 ${q.n === 2 ? `<section class="nuit c2"><div class="wrap bloc"><h2>Qui suit votre projet ?</h2><p class="chapo">Trois groupes, chacun avec un rôle clair.</p>
   <div class="trois">${instances.map(([a, h, t]) => `<article class="simple"><small>${a}</small><h3>${h}</h3><p>${t}</p></article>`).join('')}</div></div></section>` : ''}
