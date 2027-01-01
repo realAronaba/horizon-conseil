@@ -14,6 +14,11 @@ const symbole = (n = 0, cl = '') => { const c = ['#6F8BFF', '#FF7A57', '#3CC4AF'
   return `<svg class="symbole ${cl}" viewBox="0 0 100 100" aria-hidden="true"><path fill="${c[0]}" d="M0 30L27 21.9V100H0Z"/><path fill="${c[1]}" d="M32 50H68V73H32Z"/><path fill="${c[2]}" d="M73 8.1L100 0V100H73Z"/></svg>`; };
 /* Accueil : le H en relief ; deux faces, les six côtés et les deux dessus des traits, placés en CSS */
 const anneau = () => `<div class="anneau" aria-hidden="true"><div>${symbole()}${symbole()}${'<b></b>'.repeat(6)}<s></s><s></s></div></div>`;
+/* Vœux de début d'année, affichés par js/voeux.js ; à retirer après janvier 2027 */
+const voeux = () => `<div id="voeux" role="dialog" aria-modal="true" aria-labelledby="voeux-t" aria-describedby="voeux-p" tabindex="-1">
+  <div class="voeux-c">${symbole()}<div><p id="voeux-t"><span><span>Bonne année</span></span> <b>${[...'2027'].map(c => `<i>${c}</i>`).join('')}</b></p><p id="voeux-p">Horizon Impact vous présente ses meilleurs vœux.</p></div></div>
+  <button type="button">Passer</button>
+</div>`;
 const film = (n, affiche, titre, cl = '') => `<div class="ecran ${cl}"><video controls playsinline preload="none" poster="${version(`img/${affiche}.jpg`)}" width="1280" height="720" aria-label="${titre}"><source src="${version(`video/${n}.mp4`)}" type="video/mp4"><a href="video/${n}.mp4">Ouvrir la vidéo</a></video>
   <button class="pill light lire" type="button" hidden><i></i>Voir la vidéo</button></div>`;
 const icones = {
@@ -46,8 +51,10 @@ const haut = p => `<!DOCTYPE html>
 ${p.f === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${p.f === 'index' ? '' : p.f}">`}
 <link rel="icon" href="${version('img/icone-32px.png')}" sizes="32x32"><link rel="apple-touch-icon" href="${version('img/icone-180px.png')}">
 <link rel="stylesheet" href="${version('css/style.css')}">
+<script src="${version('js/voeux.js')}"></script>
 </head>
 <body>
+${voeux()}
 <a class="skip" href="#contenu">Aller au contenu</a>
 <div class="infos"><div class="wrap"><span data-c="telephone"></span><span data-c="email"></span></div></div>
 <header id="haut">
