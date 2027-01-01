@@ -73,7 +73,7 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
       <a href="index.html"><img src="${version('img/logo-fond-fonce.svg')}" alt="Horizon Impact. Stratégie, Transformation, Compétences" width="230" height="89"></a>
       ${poles.map(q => `<a href="${q.id}.html" class="c${q.n}"><b>${q.nom}</b>${q.tag}</a>`).join('\n      ')}
     </div>
-    <div class="legal"><span>© 2026 Horizon Impact</span>
+    <div class="legal"><span>© ${new Date().getFullYear()} Horizon Impact</span>
       <p><a href="qui-sommes-nous.html">Qui sommes-nous</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></p></div>
   </div>
 </footer>
