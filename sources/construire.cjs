@@ -111,9 +111,9 @@ const formulaire = (h = 'h2') => `<section id="contact"><div class="wrap">
 const pages = [];
 const page = (f, titre, desc, corps, plus = {}) => pages.push({ f, titre, desc, corps, ...plus });
 
-page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'Horizon Impact est un cabinet de conseil et de formation : IA, transformation numérique, pilotage de projet.', `
+page('index', 'Horizon Impact | Numérique, pilotage de projet et formation', 'Horizon Impact est un cabinet de conseil et de formation : data et IA, transformation numérique, pilotage de projet.', `
 <section class="tete accueil"><div class="wrap"><div>
-    <p class="metier">Cabinet de conseil et de formation&nbsp;:<br>IA, transformation numérique, pilotage de projet</p>
+    <p class="metier">Cabinet de conseil et de formation&nbsp;:<br>Data et IA, transformation numérique, pilotage&nbsp;de&nbsp;projet</p>
     <h1>Bâtir aujourd’hui les organisations de&nbsp;demain.</h1>
     <div class="acts">${pil('#expertises', 'Voir nos expertises')}<a class="lien" href="#contact">Parler de votre projet</a></div>
     <a class="une" href="pole-formation.html#ia-dirigeants"><span><b>Dirigeants :</b> une journée pour décider avec l’IA</span><i></i></a>
