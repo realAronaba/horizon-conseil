@@ -91,7 +91,7 @@ ${p.sansAppel ? '' : `<section class="appel"><div class="wrap"><div><h2>${p.appe
 `;
 const tete = (h, i, sy = '') => `<section class="tete"><div class="wrap"><div><p class="fil"><a href="index.html">Accueil</a> / <span>${h}</span></p><h1>${h}</h1><p>${i}</p></div>${sy}</div></section>`;
 const cas = (l, seul) => l.map(([id, n, t]) => `<li class="c${n}" data-p="${n}"><a href="contact.html#${id}"><span>${seul ? '' : `<small>${poles[n - 1].metier}</small>`}<b>${t}</b></span><i></i></a></li>`).join('\n');
-const lignes = `<ul class="lignes">${formations.map(([id, h, p, t, d]) => `<li id="${id}"><div><h3>${h}</h3><small>${p}${d ? `, ${d}` : ''}</small></div><p>${t}</p><a class="lien" href="contact.html#${id}" aria-label="Demander le programme : ${h}">Demander le programme</a></li>`).join('')}</ul><p class="marques">Microsoft 365, Teams, OneDrive, SharePoint, Planner et Loop sont des marques de Microsoft. Horizon Impact n’est pas affilié à Microsoft.</p>`;
+const lignes = `<ul class="lignes">${formations.map(([id, h, p, t, d]) => `<li id="${id}"><div><h3>${h}</h3><small>${p}${d ? `, ${d}` : ''}</small></div><p>${t}</p><a class="lien" href="contact.html#${id}" aria-label="Demander le programme : ${h}">Demander le programme</a></li>`).join('')}</ul><p class="marques">Microsoft 365, Teams, OneDrive, SharePoint, Planner, Loop et Power BI sont des marques de Microsoft. Horizon Impact n’est pas affilié à Microsoft.</p>`;
 const formulaire = (h = 'h2') => `<section id="contact"><div class="wrap">
   <div><${h}>Parlons de votre projet</${h}><p>Expliquez votre besoin en quelques lignes, par e-mail ou par téléphone. Nous reviendrons vers vous.</p>
     <dl><dt>E-mail</dt><dd data-c="email">[adresse e-mail]</dd><dt>Téléphone</dt><dd data-c="telephone">[téléphone]</dd></dl></div>
@@ -153,7 +153,9 @@ const videosFormation = [
   ['ia-dirigeants', 'nuit', 'light', 'L’IA pour les dirigeants', 'Une journée avec votre équipe de direction pour comprendre, choisir et décider. Une demi-journée de suivi est comprise.',
     ['trois usages de l’IA choisis pour votre entreprise', 'une page de règles à donner à vos salariés', 'un plan de 90 jours'], 'dirigeants-ia'],
   ['microsoft-365', 'voile', '', 'Mieux collaborer avec Microsoft 365', 'Deux jours de pratique avec vos équipes sur Teams, OneDrive, SharePoint, Planner et Loop.',
-    ['un espace de travail complet, prêt à servir', 'une charte d’équipe d’une page', 'un guide des bons réflexes pour les cinq outils'], 'formation-m365']
+    ['un espace de travail complet, prêt à servir', 'une charte d’équipe d’une page', 'un guide des bons réflexes pour les cinq outils'], 'formation-m365'],
+  ['power-bi', 'nuit', 'light', 'Piloter votre activité avec Power BI', 'Deux jours pour passer de vos fichiers Excel à un tableau de bord qui aide à décider.',
+    ['le tableau de bord construit pendant la formation', 'un modèle à réutiliser avec vos chiffres', 'un guide des formules essentielles'], 'formation-power-bi']
 ].map(([id, fond, bouton, h, t, a, sujet]) => `<section id="${id}" class="${fond} film c3"><div class="wrap bloc">
   <div><h2>${h}</h2>
   <p class="chapo">${t}</p>
