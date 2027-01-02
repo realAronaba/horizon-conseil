@@ -26,7 +26,7 @@ const poles = [
  { n: 3, id: 'pole-formation', nom: 'Formation', metier: 'Formation',
   tag: 'Formation &amp; montée en compétences',
   court: 'Nous formons vos équipes et vos dirigeants, à partir de votre travail réel.',
-  resume: ['Gestion de projet, Agile et qualité', 'Microsoft 365 et outils numériques', 'Intelligence artificielle'],
+  resume: ['Gestion de projet, Agile et qualité', 'Microsoft 365, Power BI et outils numériques', 'Intelligence artificielle'],
   titre: 'Former vos équipes et vos dirigeants', intro: 'Nous formons vos équipes, vos chefs de projet et vos dirigeants. Les exercices partent de votre travail de tous les jours.',
   appel: 'Une équipe à former ? Parlons-en.' }];
 /* Adresse du lien, pôle, besoin */
@@ -40,6 +40,7 @@ const besoins = [
 /* Adresse du lien, formation, pour qui, programme */
 const formations = [
  ['formation-m365', 'Microsoft 365', 'Tous les collaborateurs', 'Teams, OneDrive, SharePoint, Planner et Loop : échanger, partager ses fichiers, suivre ses tâches et écrire à plusieurs.', '2 jours'],
+ ['formation-power-bi', 'Power BI', 'Contrôleurs de gestion, comptables et managers', 'Réunir ses fichiers Excel, calculer ses indicateurs et construire un tableau de bord clair pour décider.', '2 jours'],
  ['formation-projet', 'Gestion de projet', 'Chefs de projet et responsables', 'Préparer un projet, faire un planning, suivre le budget, gérer les risques et animer une équipe.'],
  ['formation-agile', 'Méthodes Agiles', 'Équipes projet et équipes métiers', 'Travailler par étapes courtes, choisir les priorités et s’améliorer après chaque étape.'],
  ['formation-lean', 'Lean Six Sigma et qualité', 'Responsables qualité et opérations', 'Décrire un processus, mesurer, trouver les causes des défauts et les corriger durablement.'],
