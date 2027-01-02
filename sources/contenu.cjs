@@ -56,11 +56,29 @@ const instances = [
  ['Comité de direction', 'CODIR', 'Il fixe les objectifs, valide le budget et choisit les priorités.'],
  ['Comité de pilotage', 'COPIL', 'Il suit les délais, le budget et les risques.'],
  ['Bureau des projets', 'PMO', 'Il coordonne les équipes et prépare les réunions.']];
-/* Page « Qui sommes-nous » */
-const valeurs = [
-  ['Écouter d’abord', 'Nous partons de votre besoin, pas d’une solution toute faite.'],
-  ['Parler simplement', 'Vous comprenez ce que nous faisons, et pourquoi.'],
-  ['Tenir nos engagements', 'Nous suivons les délais, le budget et les risques avec vous.'],
-  ['Transmettre', 'À la fin, vos équipes savent continuer sans nous.'],
+/* Page « Qui sommes-nous » : métier, ce que nous faisons, page liée */
+const metiers = [
+  ['Data et IA', 'Nous cherchons avec vous où l’intelligence artificielle est utile, et nous formons vos équipes à suivre leurs chiffres avec des tableaux de bord clairs.', 'pole-numerique'],
+  ['Transformation numérique', 'Nous vous aidons à choisir vos outils, à passer au Cloud et à automatiser les tâches répétitives.', 'pole-numerique'],
+  ['Pilotage de projet', 'Nous dirigeons vos projets ou nous aidons vos équipes à les suivre : délais, budget et risques.', 'pole-projets'],
+  ['Formation', 'Nous formons vos dirigeants et vos équipes, à partir de leur travail de tous les jours.', 'pole-formation'],
 ];
-module.exports = { poles, besoins, formations, etapes, instances, valeurs };
+const experts = [
+  ['L’expérience du terrain', 'Nous connaissons nos sujets par la pratique, pas seulement par la théorie.'],
+  ['De bons outils', 'Nous travaillons avec une méthode, des exercices et des modèles que vous pouvez réutiliser.'],
+  ['Le goût de transmettre', 'Nous expliquons avec des mots simples et nous faisons pratiquer vos équipes.'],
+];
+const engagements = [
+  ['Tout est écrit avant de commencer', 'Objectifs, étapes, délais et prix : vous savez à quoi vous attendre.'],
+  ['Vous savez qui vous accompagne', 'Nous vous présentons l’expert qui suit votre projet avant le début.'],
+  ['Un seul interlocuteur', 'Une même personne suit votre dossier du début à la fin.'],
+  ['Des points réguliers', 'Vous savez où en est le travail. S’il y a un retard ou un risque, nous vous le disons tout de suite.'],
+  ['Vos informations restent confidentielles', 'Ce que vous nous confiez sert seulement à votre projet.'],
+  ['Le travail reste chez vous', 'Nous vous remettons les documents et les modèles, et vos équipes savent continuer sans nous.'],
+];
+const debut = [
+  ['Vous nous expliquez votre besoin', 'Par e-mail, par téléphone ou avec le formulaire. Nous écoutons d’abord, avec des mots simples.'],
+  ['Vous recevez une proposition écrite', 'Elle décrit le travail, les étapes, les délais, le prix et ce qui vous sera remis.'],
+  ['Vous décidez', 'Le travail commence seulement quand vous êtes d’accord. Et si nous ne sommes pas les bons pour votre besoin, nous vous le disons.'],
+];
+module.exports = { poles, besoins, formations, etapes, instances, metiers, experts, engagements, debut };
