@@ -1,6 +1,6 @@
 /* Génère les pages HTML du site : node construire.cjs [dossier de sortie] */
 const fs = require('fs'), path = require('path');
-const { poles, besoins, formations, etapes, instances, valeurs } = require('./contenu.cjs');
+const { poles, besoins, formations, etapes, instances, metiers, experts, engagements, debut } = require('./contenu.cjs');
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 /* Adresse publique, à changer ici quand le domaine sera choisi */
 const SITE = 'https://horizon-impact.com/';
@@ -178,13 +178,20 @@ page('approche', 'Notre approche | Horizon Impact', 'Fédérer, accompagner, liv
 ${tete('Notre approche', 'Fédérer, accompagner, livrer, transformer : nous travaillons en quatre étapes, avec vos équipes.', symbole())}
 <section class="wrap bloc"><ol class="detail">${etapes.map(([h, s, t, a]) => `<li><div><h2>${h}</h2><b>${s}</b></div><p>${t}</p><ul>${li(a)}</ul></li>`).join('')}</ol></section>`);
 
-page('qui-sommes-nous', 'Qui sommes-nous | Horizon Impact', 'Horizon Impact est un cabinet de conseil sénégalais qui réunit plusieurs expertises : le numérique, le pilotage de projet et la formation.', `
-${tete('Qui sommes-nous', 'Horizon Impact est un cabinet de conseil sénégalais. Nous aidons les entreprises et les institutions à moderniser leurs outils, à réussir leurs projets et à former leurs équipes.', symbole())}
+page('qui-sommes-nous', 'Qui sommes-nous | Horizon Impact', 'Horizon Impact est un cabinet sénégalais de conseil et de formation : data et IA, transformation numérique, pilotage de projet.', `
+${tete('Qui sommes-nous', 'Horizon Impact est un cabinet sénégalais de conseil et de formation. Nous aidons les entreprises et les institutions à tirer parti de la data et de l’IA, à moderniser leurs outils et à réussir leurs projets.', symbole())}
 <section class="wrap bloc pourquoi"><h2>Pourquoi Horizon Impact ?</h2>
-  <div><p>Un nouvel outil ne sert à rien si le projet prend du retard ou si les équipes ne savent pas l’utiliser.</p>
-  <p>C’est pourquoi nous réunissons plusieurs expertises dans un seul cabinet : ${['le numérique', 'le pilotage de projet', 'la formation'].map((t, i) => `<a href="${poles[i].id}.html">${t}</a>`).join(', ').replace(/, (?!.*, )/, ' et ')}.</p></div></section>
-<section class="voile"><div class="wrap bloc"><h2>Ce qui compte pour nous</h2>
-  <ul class="valeurs">${valeurs.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ul></div></section>`);
+  <div><p>La data et l’IA changent tous les métiers. Mais un nouvel outil ne sert à rien si le projet prend du retard ou si les équipes ne savent pas l’utiliser.</p>
+  <p>C’est pourquoi nous réunissons le conseil et la formation dans un seul cabinet : nous vous aidons à choisir, à réaliser, puis à bien utiliser.</p></div></section>
+<section class="nuit"><div class="wrap bloc"><h2>Nos experts</h2><p class="chapo">Horizon Impact réunit des experts de la data, de l’IA, du numérique, de la gestion de projet et de la formation. Nous mettons nos années d’expérience au service de vos équipes.</p>
+  <ul class="valeurs six">${experts.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ul></div></section>
+<section class="voile"><div class="wrap bloc"><h2>Nos engagements</h2><p class="chapo">Ce que vous pouvez attendre de nous, à chaque mission.</p>
+  <ul class="valeurs six">${engagements.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ul></div></section>
+<section class="wrap bloc"><h2>Comment nous commençons</h2>
+  <ol class="etapes debut">${debut.map(([h, t], i) => `<li><b>Étape ${i + 1}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
+  <p class="suite"><a class="lien" href="approche.html">Voir notre approche complète</a></p></section>
+<section class="voile"><div class="wrap bloc"><h2>Ce que nous faisons</h2>
+  <ul class="lignes">${metiers.map(([h, t, p]) => `<li><div><h3>${h}</h3></div><p>${t}</p><a class="lien" href="${p}.html" aria-label="En savoir plus : ${h}">En savoir plus</a></li>`).join('')}</ul></div></section>`);
 
 page('contact', 'Contact | Horizon Impact', 'Contactez Horizon Impact par e-mail, par téléphone ou avec le formulaire.', formulaire('h1'), { sansAppel: 1 });
 
